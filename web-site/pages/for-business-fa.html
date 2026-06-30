@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>گلوبوک برای کسب‌وکار – نرم‌افزار رایگان مدیریت سالن</title>
+  <meta name="description" content="مجموعه کامل رایگان مدیریت کسب‌وکار برای سالن‌ها، آرایشگاه‌ها و متخصصان زیبایی. زمان‌بندی، POS، پورسانت، اشتراک و بیشتر." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <style>
+    body.rtl { font-family:'Vazirmatn',Tahoma,sans-serif; }
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; }
+    .pricing-card { background:var(--white); border:2px solid var(--gray-200); border-radius:var(--radius); padding:32px; transition:var(--transition); }
+    .pricing-card.featured { border-color:var(--primary); box-shadow:var(--shadow-lg); transform:scale(1.03); }
+    .pricing-card:hover { border-color:var(--primary); box-shadow:var(--shadow); }
+    .pricing-badge { background:var(--primary); color:white; font-size:12px; font-weight:700; padding:4px 12px; border-radius:100px; display:inline-block; margin-bottom:16px; }
+    .pricing-price { font-size:3rem; font-weight:800; color:var(--primary); line-height:1; margin:12px 0 4px; }
+    .pricing-period { font-size:14px; color:var(--gray-400); margin-bottom:20px; }
+    .pricing-features { display:flex; flex-direction:column; gap:10px; margin:24px 0; }
+    .pricing-feature { display:flex; align-items:center; gap:10px; font-size:14px; }
+    .pricing-feature.off { color:var(--gray-400); }
+    .check-icon { color:var(--success); font-size:16px; flex-shrink:0; }
+    .faq-item { border-bottom:1px solid var(--gray-200); padding:24px 0; }
+    .faq-question { font-size:16px; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; }
+    .faq-answer { font-size:14px; color:var(--gray-600); line-height:1.8; margin-top:12px; display:none; }
+    .faq-item.open .faq-answer { display:block; }
+    .faq-item.open .faq-toggle { transform:rotate(180deg); }
+    .faq-toggle { transition:transform 0.3s; }
+    @media(max-width:768px){ .pricing-grid{grid-template-columns:1fr;} .pricing-card.featured{transform:none;} }
+  </style>
+</head>
+<body class="rtl">
+
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="../index-fa.html" class="navbar-brand">
+        <div class="brand-icon">✨</div>
+        گلوبوک
+      </a>
+      <div class="navbar-nav">
+        <a href="#features" class="nav-link">امکانات</a>
+        <a href="#pricing" class="nav-link">قیمت‌گذاری</a>
+        <a href="#faq" class="nav-link">سوالات</a>
+        <div class="nav-divider"></div>
+        <a href="for-business.html" class="lang-switcher">🌐 English</a>
+        <a href="#" class="btn btn-outline btn-sm">ورود</a>
+        <a href="#" class="btn btn-primary btn-sm">شروع رایگان</a>
+      </div>
+      <div class="navbar-toggle" id="navToggle"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features" class="mobile-nav-link">امکانات</a>
+    <a href="#pricing" class="mobile-nav-link">قیمت‌گذاری</a>
+    <a href="#faq" class="mobile-nav-link">سوالات</a>
+    <a href="for-business.html" class="mobile-nav-link">🌐 English</a>
+    <div class="mobile-nav-divider"></div>
+    <a href="#" class="btn btn-primary" style="text-align:center">شروع رایگان</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section style="background:linear-gradient(135deg,#1E1B4B 0%,#4C1D95 50%,#6D28D9 100%);padding:96px 0;color:white;">
+  <div class="container text-center">
+    <span class="section-label" style="background:rgba(255,255,255,0.15);color:#C4B5FD;">برای متخصصان زیبایی</span>
+    <h1 style="color:white;margin-top:12px;max-width:700px;margin-left:auto;margin-right:auto;">
+      نرم‌افزار رایگان شماره ۱ برای<br><span style="background:linear-gradient(90deg,#F9A8D4,#C4B5FD);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">کسب‌وکارهای زیبایی</span>
+    </h1>
+    <p class="lead" style="color:rgba(255,255,255,0.75);max-width:560px;margin:16px auto 0;">
+      همه ابزارهایی که برای مدیریت سالن، جذب مشتری و افزایش درآمد نیاز دارید — کاملاً رایگان.
+    </p>
+    <div style="display:flex;justify-content:center;gap:16px;margin-top:40px;flex-wrap:wrap;">
+      <a href="#" class="btn btn-white btn-lg">شروع رایگان ←</a>
+      <a href="#features" class="btn btn-outline-white btn-lg">مشاهده همه امکانات</a>
+    </div>
+    <p style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:16px;">بدون کارت اعتباری · بدون اشتراک ماهانه · راه‌اندازی ۲ دقیقه‌ای</p>
+    <div style="display:flex;justify-content:center;gap:40px;margin-top:48px;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-size:2rem;font-weight:800;">۱۳۰K+</div>
+        <div style="font-size:13px;opacity:0.6;">کسب‌وکار در گلوبوک</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:2rem;font-weight:800;">۴.۹★</div>
+        <div style="font-size:13px;opacity:0.6;">امتیاز میانگین</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:2rem;font-weight:800;">۱B+</div>
+        <div style="font-size:13px;opacity:0.6;">نوبت مدیریت شده</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">مجموعه کامل امکانات</span>
+      <h2>هر ابزاری که برای موفقیت نیاز دارید</h2>
+      <p class="lead mt-2">ساخته شده مخصوص سالن‌ها، آرایشگاه‌ها، اسپا و متخصصان مستقل.</p>
+    </div>
+    <div class="features-grid" style="margin-top:56px;">
+      <div class="feature-card">
+        <div class="feature-card-icon">📅</div>
+        <h3>زمان‌بندی هوشمند</h3>
+        <p>مدیریت نوبت‌ها با تقویم زیبا و کشیدنی. مشتریان ۲۴ ساعته آنلاین رزرو می‌کنند. یادآوری خودکار تا ۶۰٪ عدم‌حضور را کاهش می‌دهد.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">💳</div>
+        <h3>صندوق فروش (POS)</h3>
+        <p>پردازش پرداخت برای خدمات و محصولات به‌صورت یکپارچه. پذیرش همه روش‌های پرداخت از جمله کارت، کیف پول دیجیتال و کارت هدیه.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">👥</div>
+        <h3>مدیریت کارکنان و پورسانت</h3>
+        <p>ردیابی عملکرد تک‌تک کارمندان. نرخ‌های مختلف پورسانت برای خدمات در مقابل محصولات. محاسبه خودکار حقوق در پایان هر دوره.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔄</div>
+        <h3>اشتراک و پکیج‌های ماهانه</h3>
+        <p>پکیج‌های ماهانه سفارشی ایجاد کنید. پرداخت خودکار درآمد ثابت تکرارشونده ایجاد می‌کند و وفاداری مشتری را قفل می‌کند.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🎁</div>
+        <h3>کارت‌های هدیه دیجیتال</h3>
+        <p>مشتریان از طریق موبایل کارت هدیه می‌خرند و ارسال می‌کنند. جریان نقدی فوری برای کسب‌وکار شما. موجودی به‌صورت خودکار در تسویه اعمال می‌شود.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🏆</div>
+        <h3>سیستم امتیاز وفاداری</h3>
+        <p>مشتریان را برای رفتارهای انتخابی شما پاداش دهید — مثل رزرو در روزهای کم‌کار. امتیازات در اپ مصرف‌کننده بصری ردیابی می‌شوند.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">💌</div>
+        <h3>اتوماسیون بازگشت مشتری</h3>
+        <p>مشتریان غیرفعال را خودکار شناسایی کرده و پیام‌های تبلیغاتی شخصی ارسال کنید. بازه زمانی و پیشنهاد را تنظیم کنید — گلوبوک بقیه را انجام می‌دهد.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📊</div>
+        <h3>آنالیتیکس خصوصی</h3>
+        <p>گزارش‌های درآمد روزانه، محبوبیت خدمات، ساعات اوج و عملکرد کارکنان — همه کاملاً خصوصی. هر زمان برای حسابدارتان خروجی بگیرید.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🏠</div>
+        <h3>ابزارهای خدمات در منزل</h3>
+        <p>محدوده خدمات را با جئوفنسینگ تعیین کنید. هزینه ایاب‌وذهاب را خودکار محاسبه کنید. همه چیز را در یک پنل مدیریت کنید.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="section bg-light">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">قیمت‌گذاری شفاف</span>
+      <h2>منصفانه برای هر مرحله از رشد</h2>
+      <p class="lead mt-2">رایگان شروع کنید. فقط وقتی رشد می‌کنید پرداخت کنید.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div>مبتدی</div>
+        <div class="pricing-price">رایگان</div>
+        <div class="pricing-period">برای همیشه رایگان</div>
+        <p style="font-size:14px;color:var(--gray-600);">مناسب برای متخصصان مستقلی که تازه شروع می‌کنند.</p>
+        <div class="pricing-features">
+          <div class="pricing-feature"><span class="check-icon">✅</span> صفحه رزرو آنلاین</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> مدیریت تقویم</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> مدیریت مشتری</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> یادآوری خودکار</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> آنالیتیکس پایه</div>
+          <div class="pricing-feature off"><span style="color:var(--gray-300);">✖</span> ردیابی پورسانت</div>
+          <div class="pricing-feature off"><span style="color:var(--gray-300);">✖</span> اشتراک‌ها</div>
+          <div class="pricing-feature off"><span style="color:var(--gray-300);">✖</span> کارت‌های هدیه</div>
+        </div>
+        <a href="#" class="btn btn-outline" style="width:100%;justify-content:center;">شروع رایگان</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">محبوب‌ترین</div>
+        <div>حرفه‌ای</div>
+        <div class="pricing-price">رایگان</div>
+        <div class="pricing-period">+ کمیسیون کوچک فقط از مشتریان جدید</div>
+        <p style="font-size:14px;color:var(--gray-600);">مجموعه کامل برای سالن‌ها و استودیوهای در حال رشد.</p>
+        <div class="pricing-features">
+          <div class="pricing-feature"><span class="check-icon">✅</span> همه امکانات مبتدی</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> ردیابی پورسانت کارکنان</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> اشتراک و پکیج ماهانه</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> کارت‌های هدیه دیجیتال</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> برنامه وفاداری</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> اتوماسیون بازگشت مشتری</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> POS و پرداخت</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> خروجی آنالیتیکس پیشرفته</div>
+        </div>
+        <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;">شروع رایگان ←</a>
+      </div>
+      <div class="pricing-card">
+        <div>دیده‌شدن پریمیوم</div>
+        <div class="pricing-price" style="font-size:2rem;">سفارشی</div>
+        <div class="pricing-period">تبلیغات در مارکت‌پلیس</div>
+        <p style="font-size:14px;color:var(--gray-600);">برای کسب‌وکارهای تثبیت‌شده که دیده‌شدن حداکثری می‌خواهند.</p>
+        <div class="pricing-features">
+          <div class="pricing-feature"><span class="check-icon">✅</span> همه امکانات حرفه‌ای</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> رتبه‌بندی اولویت‌دار در جستجو</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> نشان لیستینگ ویژه</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> نمایش در صفحه اصلی</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> تبلیغ در شبکه‌های اجتماعی</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> مدیر حساب اختصاصی</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> ابزارهای کمپین بازاریابی</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> دسترسی API</div>
+        </div>
+        <a href="#" class="btn btn-outline" style="width:100%;justify-content:center;">تماس با فروش</a>
+      </div>
+    </div>
+    <div style="background:var(--primary-light);border-radius:var(--radius);padding:28px 32px;margin-top:32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+      <span style="font-size:2rem;">💡</span>
+      <div>
+        <h4>صفر کمیسیون برای مشتریان بازگشتی</h4>
+        <p style="font-size:14px;color:var(--gray-600);margin-top:4px;">وقتی یک مشتری از طریق گلوبوک رزرو می‌کند و برمی‌گردد، هیچ کمیسیونی نمی‌پردازید. ما فقط از اولین رزرو هر رابطه مشتری جدید کمیسیون می‌گیریم — پس هرچه بیشتر مشتری نگه دارید، کمتر می‌پردازید.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">داستان‌های موفقیت</span>
+      <h2>کسب‌وکارهایی که با گلوبوک رشد کردند</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">«درآمدم در سه ماه اول ۳۵٪ رشد کرد. فقط قابلیت اشتراک ماهانه همه چیز را جبران کرد. الان نمی‌تونم تصور کنم بدون گلوبوک سالنم رو اداره کنم.»</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">س</div>
+          <div><div class="author-name">سارا طاهری</div><div class="author-role">صاحب سالن · تهران</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">«ردیابی پورسانت قبلاً هر جمعه ۲ ساعت وقتم رو می‌گرفت. الان آنیه. کارمندام عاشقن که درآمدشون رو لحظه‌ای ببینن، و اختلافات کاملاً حذف شده.»</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">ع</div>
+          <div><div class="author-name">علی محمدی</div><div class="author-role">صاحب آرایشگاه · اصفهان</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">«قابلیت بازگشت مشتری ماه گذشته ۲۳ مشتری رو که بیش از ۹۰ روز نیومده بودن برگردوند. درآمد خالصی که وگرنه از دست می‌دادم. ROI باورنکردنی!»</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">ف</div>
+          <div><div class="author-name">فاطمه کریمی</div><div class="author-role">صاحب استودیو ناخن · شیراز</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="container" style="max-width:720px;">
+    <div class="text-center">
+      <span class="section-label">سوالات متداول</span>
+      <h2>پاسخ به سوالات رایج</h2>
+    </div>
+    <div style="margin-top:48px;">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          آیا گلوبوک واقعاً رایگان است؟ پشت قضیه چیه؟
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">گلوبوک کاملاً رایگان است و اشتراک ماهانه ندارد. ما فقط کمیسیون کوچکی از اولین پرداخت هر رابطه مشتری جدید که از طریق مارکت‌پلیس شروع شده می‌گیریم. بعد از آن، همه رزروهای بعدی همان مشتری بدون کمیسیون است.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ردیابی پورسانت برای کارمندانم چطور کار می‌کند؟
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">برای هر کارمند نرخ پورسانت سفارشی تنظیم می‌کنید — و می‌توانید نرخ‌های متفاوت برای خدمات در مقابل فروش محصولات خرده تعیین کنید. سیستم همه چیز را در زمان تسویه خودکار محاسبه می‌کند و گزارش حقوق کامل در هر زمان ارائه می‌دهد.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          آیا مشتریان می‌توانند خدمات در منزل رزرو کنند؟
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">بله! محدوده خدمات خود را با جئوفنسینگ تعیین می‌کنید. اپ هزینه ایاب‌وذهاب را بر اساس فاصله خودکار محاسبه می‌کند. مشتریان قیمت کامل شامل ایاب‌وذهاب را از پیش می‌بینند — بدون غافلگیری برای هیچ طرفی.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          قابلیت اشتراک ماهانه چطور کار می‌کند؟
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">پکیج‌های سفارشی ایجاد می‌کنید (مثلاً «وزکشی نامحدود ماهانه — ۵۰۰,۰۰۰ تومان»). مشتریان اشتراک می‌گیرند و هر ماه خودکار پرداخت می‌کنند. شما درآمد تکرارشونده قابل‌پیش‌بینی دارید و مشتریان انگیزه بازگشت منظم دارند.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          آیا اطلاعات مالی من خصوصی است؟
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">کاملاً. داشبورد درآمد شما کاملاً خصوصی است — فقط توسط شما قابل دسترسی است. ما عمداً از یکپارچه‌سازی‌های حسابداری مزاحم اجتناب می‌کنیم. می‌توانید هر زمان داده‌های خود را در قالب‌های استاندارد برای حسابدار شخصی‌تان خروجی بگیرید.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));padding:80px 0;text-align:center;color:white;">
+  <div class="container">
+    <h2 style="color:white;">آماده رشد کسب‌وکارتان هستید؟</h2>
+    <p class="lead" style="color:rgba(255,255,255,0.75);margin:12px auto 0;max-width:480px;">به بیش از ۱۳۰,۰۰۰ کسب‌وکار زیبایی که از گلوبوک استفاده می‌کنند بپیوندید تا وقت صرفه‌جویی کرده و بیشتر درآمد کسب کنید.</p>
+    <div style="display:flex;justify-content:center;gap:16px;margin-top:32px;flex-wrap:wrap;">
+      <a href="#" class="btn btn-white btn-lg">شروع رایگان — بدون کارت اعتباری</a>
+      <a href="../index-fa.html" class="btn btn-outline-white btn-lg">بازگشت به صفحه اصلی</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;padding:32px 0;">
+      <span>© ۱۴۰۵ گلوبوک. تمام حقوق محفوظ است.</span>
+      <a href="../index-fa.html" style="color:#C4B5FD;">← بازگشت به صفحه اصلی</a>
+      <a href="for-business.html" style="color:#C4B5FD;">🌐 English</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script>
+function toggleFaq(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>

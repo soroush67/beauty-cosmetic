@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>گلوبوک – مارکت‌پلیس زیبایی و سلامت</title>
+  <meta name="description" content="رزرو آنلاین سالن‌های زیبایی، آرایشگاه، اسپا و متخصصان سلامت نزدیک شما. پلتفرم گلوبوک برای کسب‌وکارهای زیبایی." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    /* RTL overrides */
+    body.rtl { font-family: 'Vazirmatn', Tahoma, sans-serif; }
+    body.rtl .steps-grid::before { left: 16.66%; right: 16.66%; }
+    body.rtl .revenue-card { border-left: none; border-right: 4px solid var(--primary); }
+    body.rtl .revenue-card:nth-child(2) { border-right-color: var(--secondary); }
+    body.rtl .revenue-card:nth-child(3) { border-right-color: var(--accent); }
+    body.rtl .revenue-card:nth-child(4) { border-right-color: var(--success); }
+    body.rtl .dashboard-header span { margin-left: 0; margin-right: 8px; }
+    body.rtl .appt-time { text-align: right; }
+    body.rtl .footer-socials { justify-content: flex-start; }
+  </style>
+</head>
+<body class="rtl">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index-fa.html" class="navbar-brand">
+        <div class="brand-icon">✨</div>
+        گلوبوک
+      </a>
+
+      <div class="navbar-nav">
+        <a href="#services" class="nav-link">خدمات</a>
+        <a href="#how-it-works" class="nav-link">نحوه کار</a>
+        <a href="#for-business" class="nav-link">برای کسب‌وکار</a>
+        <a href="/pages/provider-register.html" class="nav-link" style="color:#7C3AED;font-weight:600;">✦ ثبت‌نام آرایشگران</a>
+        <div class="nav-divider"></div>
+        <a href="index.html" class="lang-switcher" title="English version" style="padding:7px 12px;font-size:13px;gap:4px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          EN
+        </a>
+        <div id="nav-auth-desktop" style="display:flex;align-items:center;gap:8px;">
+          <a href="/pages/auth.html" class="btn btn-outline btn-sm">ورود</a>
+          <a href="/pages/auth.html#register" class="btn btn-primary btn-sm">ثبت‌نام رایگان</a>
+        </div>
+        <div id="nav-user-desktop" style="display:none;align-items:center;gap:8px;">
+          <span id="nav-user-name" style="font-weight:600;font-size:13px;color:#1F2937;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+          <button onclick="navLogout()" style="font-size:12px;padding:6px 12px;border:1.5px solid #7C3AED;border-radius:8px;background:transparent;color:#7C3AED;cursor:pointer;font-family:inherit;font-weight:600;white-space:nowrap;">خروج</button>
+        </div>
+      </div>
+
+      <div class="navbar-toggle" id="navToggle" aria-label="منو">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" class="mobile-nav-link">خدمات</a>
+    <a href="#how-it-works" class="mobile-nav-link">نحوه کار</a>
+    <a href="#for-business" class="mobile-nav-link">برای کسب‌وکار</a>
+    <a href="/pages/provider-register.html" class="mobile-nav-link" style="color:#7C3AED;font-weight:600;">✦ ثبت‌نام آرایشگران</a>
+    <a href="index.html" class="mobile-nav-link">🌐 English</a>
+    <div class="mobile-nav-divider"></div>
+    <div id="nav-auth-mobile">
+      <a href="/pages/auth.html" class="btn btn-outline" style="text-align:center">ورود</a>
+      <a href="/pages/auth.html#register" class="btn btn-primary" style="text-align:center">ثبت‌نام رایگان</a>
+    </div>
+    <div id="nav-user-mobile" style="display:none;padding:8px 0;">
+      <span id="nav-user-name-m" style="display:block;font-weight:600;font-size:14px;color:#1F2937;margin-bottom:8px;"></span>
+      <button onclick="navLogout()" style="width:100%;padding:10px;border:1.5px solid #7C3AED;border-radius:8px;background:transparent;color:#7C3AED;cursor:pointer;font-family:inherit;font-weight:500;">خروج از حساب</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          مورد اعتماد بیش از ۱۳۰,۰۰۰ متخصص زیبایی
+        </div>
+        <h1 class="hero-title">
+          بهترین تجربه<br>
+          <span>زیبایی را رزرو کنید</span>
+        </h1>
+        <p class="hero-subtitle">
+          برترین سالن‌های زیبایی، آرایشگاه‌ها، اسپا و متخصصان سلامت را نزدیک خود پیدا کنید. در سالن یا در منزل — انتخاب با شماست.
+        </p>
+
+        <!-- Service Type Toggle -->
+        <div style="display:flex; gap:8px; margin-bottom:16px;">
+          <button class="service-toggle-btn btn btn-sm btn-primary active" style="border-radius:100px;">🏪 در سالن</button>
+          <button class="service-toggle-btn btn btn-sm btn-outline" style="border-color:rgba(255,255,255,0.4); color:white; border-radius:100px;">🏠 در منزل</button>
+        </div>
+
+        <div class="hero-search">
+          <div class="hero-search-input">
+            <svg width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <input type="text" placeholder="شهر یا محله…" id="searchLocation"/>
+          </div>
+          <div class="hero-search-divider"></div>
+          <div class="hero-search-input">
+            <svg width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" placeholder="کوتاهی مو، ماساژ، ناخن…" id="searchService"/>
+          </div>
+          <button class="search-btn">
+            <svg width="18" height="18" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            جستجو
+          </button>
+        </div>
+
+        <div class="hero-tags">
+          <span class="hero-tag">💇 کوتاهی مو</span>
+          <span class="hero-tag">💅 ناخن</span>
+          <span class="hero-tag">🧖 فیشیال</span>
+          <span class="hero-tag">💆 ماساژ</span>
+          <span class="hero-tag">💄 آرایش</span>
+          <span class="hero-tag">🪒 اصلاح</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div style="position:relative; padding: 20px 20px 20px 40px;">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <div class="salon-avatar">💆</div>
+              <div class="salon-info">
+                <h4>سالن زیبایی لوکس</h4>
+                <p>مو · ناخن · پوست</p>
+              </div>
+              <div class="salon-rating">⭐ ۴.۹ <span style="color:#9CA3AF; font-weight:400;">(۲۱۸)</span></div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
+              <span class="verified-badge">✅ تأیید شده</span>
+              <span class="salon-tag">متخصص تأیید شده</span>
+              <span class="salon-tag">۲.۴ کیلومتر</span>
+            </div>
+            <div class="service-slots">
+              <div class="service-slot">
+                <span>کوتاهی و وزکشی</span>
+                <span class="slot-time">امروز ۱۴:۰۰</span>
+                <span class="slot-price">۸۰۰,۰۰۰ ت</span>
+              </div>
+              <div class="service-slot">
+                <span>مانیکور کامل</span>
+                <span class="slot-time">امروز ۱۶:۳۰</span>
+                <span class="slot-price">۵۵۰,۰۰۰ ت</span>
+              </div>
+              <div class="service-slot">
+                <span>فیشیال عمیق</span>
+                <span class="slot-time">فردا ۱۰:۰۰</span>
+                <span class="slot-price">۱,۲۰۰,۰۰۰ ت</span>
+              </div>
+            </div>
+            <div class="book-now-btn">رزرو فوری — تأیید آنی</div>
+          </div>
+
+          <div class="floating-badge floating-badge-1">
+            <span class="fb-icon">🎉</span>
+            <div>
+              <strong style="font-size:14px; display:block;">رزرو جدید!</strong>
+              <span style="color:#6B7280; font-size:12px;">همین الان · ۸۰۰,۰۰۰ ت</span>
+            </div>
+          </div>
+          <div class="floating-badge floating-badge-2">
+            <span class="fb-icon">⭐</span>
+            <div>
+              <strong style="font-size:14px; display:block;">نظر ۵ ستاره</strong>
+              <span style="color:#6B7280; font-size:12px;">"خدمات عالی بود!"</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number" data-target="1" data-suffix="میلیارد+">۰</div>
+        <div class="stat-label">نوبت رزرو شده</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="130" data-suffix="هزار+">۰</div>
+        <div class="stat-label">کسب‌وکار شریک</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="120" data-suffix="+">۰</div>
+        <div class="stat-label">کشور فعال</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="450" data-suffix="هزار+">۰</div>
+        <div class="stat-label">متخصص و آرایشگر</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section id="services" class="section bg-light">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">جستجو بر اساس دسته‌بندی</span>
+      <h2>هر نوع خدمات زیبایی را پیدا کنید</h2>
+      <p class="lead mt-2">از مو و ناخن تا ماساژ و سلامت — همه در یک جا.</p>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card">
+        <div class="category-icon">💇</div>
+        <span class="category-name">کوتاهی و آرایش مو</span>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">💅</div>
+        <span class="category-name">ناخن و مانیکور</span>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🧖</div>
+        <span class="category-name">فیشیال و مراقبت پوست</span>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">💆</div>
+        <span class="category-name">ماساژ و اسپا</span>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">💄</div>
+        <span class="category-name">آرایش و میکاپ</span>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🪒</div>
+        <span class="category-name">آرایشگر مردانه</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how-it-works" class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">نحوه کار</span>
+      <h2>رزرو در ۳ مرحله ساده</h2>
+      <p class="lead mt-2">دریافت نوبت بهینه هرگز این‌قدر آسان نبوده است.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">۱</div>
+        <div class="step-icon">🔍</div>
+        <h3 class="step-title">جستجو</h3>
+        <p class="step-desc">سالن‌ها و متخصصان نزدیک را مرور کنید. بر اساس خدمت، قیمت، امتیاز و زمان فیلتر کنید. بین خدمات در سالن و در منزل انتخاب کنید.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">۲</div>
+        <div class="step-icon">📅</div>
+        <h3 class="step-title">رزرو آنی</h3>
+        <p class="step-desc">زمان‌های خالی را ببینید و فوری رزرو کنید. نیازی به تماس تلفنی نیست. تأیید آنی و یادآوری خودکار دریافت کنید.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">۳</div>
+        <div class="step-icon">✨</div>
+        <h3 class="step-title">لذت ببرید و نظر دهید</h3>
+        <p class="step-desc">از خدمات لذت ببرید، از طریق اپلیکیشن پرداخت امن انجام دهید و نظر تأیید شده بگذارید. با هر مراجعه امتیاز وفاداری کسب کنید.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED SALONS ===== -->
+<section class="section bg-light">
+  <div class="container">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+      <div>
+        <span class="section-label">برترین‌ها</span>
+        <h2>سالن‌های برگزیده نزدیک شما</h2>
+      </div>
+      <a href="#" class="btn btn-outline">مشاهده همه ←</a>
+    </div>
+    <div class="salons-grid">
+      <div class="salon-card">
+        <div class="salon-cover">
+          <span class="salon-cover-icon">💇</span>
+          <span class="salon-cover-badge">⚡ امروز خالی</span>
+        </div>
+        <div class="salon-card-body">
+          <div class="salon-card-header">
+            <h3 class="salon-card-name">استودیو موی لوکس</h3>
+            <div class="salon-card-rating">⭐ ۴.۹ <span style="color:#9CA3AF; font-weight:400; font-size:12px;">(۳۱۲)</span></div>
+          </div>
+          <p class="salon-card-type">مو · رنگ · استایل</p>
+          <div class="salon-card-tags">
+            <span class="salon-tag">✅ تأیید شده</span>
+            <span class="salon-tag">در سالن</span>
+            <span class="salon-tag">در منزل</span>
+          </div>
+          <div class="salon-card-footer">
+            <span class="salon-card-location">📍 ۱.۲ کیلومتر · مرکز شهر</span>
+            <span class="salon-card-price">از ۴۵۰,۰۰۰ ت</span>
+          </div>
+        </div>
+      </div>
+      <div class="salon-card">
+        <div class="salon-cover salon-cover-2">
+          <span class="salon-cover-icon">💅</span>
+          <span class="salon-cover-badge">🏆 برترین امتیاز</span>
+        </div>
+        <div class="salon-card-body">
+          <div class="salon-card-header">
+            <h3 class="salon-card-name">هنر ناخن ایران</h3>
+            <div class="salon-card-rating">⭐ ۴.۸ <span style="color:#9CA3AF; font-weight:400; font-size:12px;">(۱۹۵)</span></div>
+          </div>
+          <p class="salon-card-type">ناخن · ژل · ناخن آرت</p>
+          <div class="salon-card-tags">
+            <span class="salon-tag">✅ تأیید شده</span>
+            <span class="salon-tag">در سالن</span>
+            <span class="salon-tag">🎁 کارت هدیه</span>
+          </div>
+          <div class="salon-card-footer">
+            <span class="salon-card-location">📍 ۲.۷ کیلومتر · شمال شهر</span>
+            <span class="salon-card-price">از ۳۵۰,۰۰۰ ت</span>
+          </div>
+        </div>
+      </div>
+      <div class="salon-card">
+        <div class="salon-cover salon-cover-3">
+          <span class="salon-cover-icon">🧖</span>
+          <span class="salon-cover-badge">🏠 سرویس در منزل</span>
+        </div>
+        <div class="salon-card-body">
+          <div class="salon-card-header">
+            <h3 class="salon-card-name">اسپا و سلامت آرامش</h3>
+            <div class="salon-card-rating">⭐ ۴.۹ <span style="color:#9CA3AF; font-weight:400; font-size:12px;">(۴۷۸)</span></div>
+          </div>
+          <p class="salon-card-type">ماساژ · فیشیال · بادی تریتمنت</p>
+          <div class="salon-card-tags">
+            <span class="salon-tag">✅ تأیید شده</span>
+            <span class="salon-tag">در منزل</span>
+            <span class="salon-tag">اشتراک</span>
+          </div>
+          <div class="salon-card-footer">
+            <span class="salon-card-location">📍 ۳.۱ کیلومتر · غرب</span>
+            <span class="salon-card-price">از ۸۰۰,۰۰۰ ت</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOR BUSINESS ===== -->
+<section id="for-business" class="section business-section">
+  <div class="container">
+    <div class="business-grid">
+      <div>
+        <span class="section-label" style="background:rgba(124,58,237,0.3); color:#C4B5FD;">برای متخصصان</span>
+        <h2 style="color:white; margin-top:8px;">کسب‌وکار زیبایی خود را هوشمندانه‌تر مدیریت کنید</h2>
+        <p class="lead" style="color:rgba(255,255,255,0.65); margin-top:12px;">
+          مجموعه کامل مدیریت کسب‌وکار — رایگان. پایگاه مشتریان خود را بسازید در حالی که ما عملیات را مدیریت می‌کنیم.
+        </p>
+        <div class="business-features">
+          <div class="business-feature">
+            <div class="feature-icon-box">📅</div>
+            <div class="feature-text">
+              <h4>زمان‌بندی هوشمند و صندوق فروش</h4>
+              <p>مدیریت تقویم بدون اصطکاک با پردازش پرداخت یکپارچه در زمان تسویه.</p>
+            </div>
+          </div>
+          <div class="business-feature">
+            <div class="feature-icon-box">💰</div>
+            <div class="feature-text">
+              <h4>ردیابی پورسانت کارکنان</h4>
+              <p>محاسبه خودکار پورسانت کارمندان — نرخ‌های متفاوت برای خدمات در مقابل محصولات.</p>
+            </div>
+          </div>
+          <div class="business-feature">
+            <div class="feature-icon-box">🔄</div>
+            <div class="feature-text">
+              <h4>اشتراک و پکیج‌های ماهانه</h4>
+              <p>پکیج‌های ماهانه سفارشی با پرداخت خودکار ایجاد کنید تا درآمد ثابت و قابل پیش‌بینی داشته باشید.</p>
+            </div>
+          </div>
+          <div class="business-feature">
+            <div class="feature-icon-box">💌</div>
+            <div class="feature-text">
+              <h4>کمپین بازگشت مشتری خودکار</h4>
+              <p>مشتریان غیرفعال را با پیام‌های تبلیغاتی شخصی‌سازی‌شده خودکار دوباره جذب کنید.</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:32px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="pages/for-business-fa.html" class="btn btn-white btn-lg">رایگان شروع کنید ←</a>
+          <a href="#" class="btn btn-outline-white btn-lg">همه امکانات</a>
+        </div>
+      </div>
+      <div>
+        <div class="business-dashboard">
+          <div class="dashboard-header">
+            <div class="dashboard-dot" style="background:#FF5F57;"></div>
+            <div class="dashboard-dot" style="background:#FFBD2E;"></div>
+            <div class="dashboard-dot" style="background:#28CA41;"></div>
+            <span style="color:rgba(255,255,255,0.4); font-size:13px; margin-right:8px;">داشبورد گلوبوک</span>
+          </div>
+          <div class="dashboard-body">
+            <div class="dashboard-metric">
+              <div class="dashboard-metric-label">درآمد امروز</div>
+              <div class="dashboard-metric-value">۱۸,۶۰۰,۰۰۰ ت</div>
+              <div class="dashboard-metric-change">↑ ۱۸٪ نسبت به دوشنبه گذشته</div>
+            </div>
+            <div class="dashboard-metrics-row">
+              <div class="mini-metric">
+                <div class="mini-metric-label">نوبت‌ها</div>
+                <div class="mini-metric-value">۱۲ 📅</div>
+              </div>
+              <div class="mini-metric">
+                <div class="mini-metric-label">مشتری جدید</div>
+                <div class="mini-metric-value">۴ ✨</div>
+              </div>
+              <div class="mini-metric">
+                <div class="mini-metric-label">امتیاز میانگین</div>
+                <div class="mini-metric-value">۴.۹ ⭐</div>
+              </div>
+              <div class="mini-metric">
+                <div class="mini-metric-label">پورسانت‌ها</div>
+                <div class="mini-metric-value">۲.۸M 💰</div>
+              </div>
+            </div>
+            <div class="appointments-list">
+              <div style="color:rgba(255,255,255,0.4); font-size:12px; font-weight:600; letter-spacing:0.04em; margin-bottom:4px;">برنامه امروز</div>
+              <div class="appointment-item">
+                <span class="appt-time">۱۴:۰۰</span>
+                <span class="appt-name">سارا م. · کوتاهی مو</span>
+                <span class="appt-status status-confirmed">تأیید شده</span>
+              </div>
+              <div class="appointment-item">
+                <span class="appt-time">۱۵:۳۰</span>
+                <span class="appt-name">الناز ک. · رنگ مو</span>
+                <span class="appt-status status-pending">در انتظار</span>
+              </div>
+              <div class="appointment-item">
+                <span class="appt-time">۱۷:۰۰</span>
+                <span class="appt-name">مریم ل. · مانیکور</span>
+                <span class="appt-status status-confirmed">تأیید شده</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">امکانات پلتفرم</span>
+      <h2>همه چیز که نیاز دارید</h2>
+      <p class="lead mt-2">ساخته شده برای مشتریان و متخصصان.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">🎁</div>
+        <h3>کارت‌های هدیه دیجیتال</h3>
+        <p>مشتریان می‌توانند کارت هدیه دیجیتال خریداری و از طریق موبایل ارسال کنند. موجودی به‌صورت خودکار در صندوق فروش اعمال می‌شود.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🏆</div>
+        <h3>برنامه امتیاز وفاداری</h3>
+        <p>سیستم پاداش قابل تنظیم. مشتریان برای رفتارهای مشخص — از جمله رزرو در روزهای کم‌کار — امتیاز کسب می‌کنند.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🗺️</div>
+        <h3>خدمات در منزل با جئوفنس</h3>
+        <p>متخصصان محدوده خدمات را تعیین می‌کنند. محاسبه خودکار هزینه ایاب‌وذهاب سودآوری را تضمین می‌کند.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📊</div>
+        <h3>داشبورد فروش خصوصی</h3>
+        <p>خلاصه درآمد روزانه و محبوب‌ترین خدمات — کاملاً خصوصی برای متخصصان. خروجی یک‌کلیکی برای حسابدار.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">✅</div>
+        <h3>فقط نظرات تأیید شده</h3>
+        <p>سیستم حلقه بسته. فقط مشتریانی که رزرو واقعی داشته‌اند می‌توانند نظر بگذارند — نظر جعلی غیرممکن است.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔐</div>
+        <h3>احراز هویت و مدرک حرفه‌ای</h3>
+        <p>ارائه‌دهندگان باید هویت خود را تأیید کنند و مدارک حرفه‌ای آپلود کنند. کیفیت از روز اول تضمین می‌شود.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVENUE MODEL ===== -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">مدل درآمدی</span>
+      <h2>شفاف و منصفانه برای شرکا</h2>
+      <p class="lead mt-2">قیمت‌گذاری شفاف که با کسب‌وکار شما رشد می‌کند.</p>
+    </div>
+    <div class="revenue-grid">
+      <div class="revenue-card">
+        <div class="revenue-card-icon">🤝</div>
+        <h4>فقط اولین پرداخت اجباری</h4>
+        <p>برای هر رابطه تجاری جدید از طریق گلوبوک، تنها اولین پرداخت از طریق پلتفرم انجام می‌شود تا پورسانت دقیق محاسبه شود.</p>
+      </div>
+      <div class="revenue-card">
+        <div class="revenue-card-icon">🎯</div>
+        <h4>صفر کمیسیون برای مشتریان بازگشتی</h4>
+        <p>مشتریان تکراری که از طریق نرم‌افزار مدیریت می‌کنید هیچ کمیسیونی به پلتفرم تعلق نمی‌گیرد. مشتریان وفادار شما متعلق به خودتان هستند.</p>
+      </div>
+      <div class="revenue-card">
+        <div class="revenue-card-icon">💳</div>
+        <h4>کارمزد پردازش پرداخت ثابت</h4>
+        <p>یک نرخ ثابت کوچک برای تراکنش‌های انجام‌شده از طریق درگاه پرداخت امن ما. ساده و قابل پیش‌بینی.</p>
+      </div>
+      <div class="revenue-card">
+        <div class="revenue-card-icon">🌟</div>
+        <h4>پکیج‌های دیده‌شدن پریمیوم</h4>
+        <p>جایگاه تبلیغاتی تقویت‌شده در مارکت‌پلیس، اسلات‌های تبلیغاتی و ویژگی‌های پریمیوم برای کسب‌وکارهای بیشتر دیده شوند.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== B2B ===== -->
+<section class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">حرفه‌ای B2B</span>
+      <h2>با هم صنعت را رشد دهیم</h2>
+      <p class="lead mt-2">محیط همکاری حرفه‌ای ساخته شده برای کسب‌وکارهای زیبایی.</p>
+    </div>
+    <div class="b2b-grid">
+      <div class="b2b-card">
+        <div class="b2b-card-icon">🎓</div>
+        <h3>فرصت‌های کارآموزی</h3>
+        <p>سالن‌ها و استودیوها می‌توانند آگهی کارآموزی منتشر کنند. دانشجویان و متخصصان جدید مستقیماً از طریق پلتفرم درخواست دهند.</p>
+        <a href="#" class="btn btn-outline btn-sm">آگهی کارآموزی ←</a>
+      </div>
+      <div class="b2b-card">
+        <div class="b2b-card-icon">💺</div>
+        <h3>اجاره فضا و صندلی</h3>
+        <p>اجاره صندلی‌های سالن یا فضای کاری به صورت اجاره ثابت یا سهیم‌شدن در درآمد. فضای ایده‌آل پیدا کنید یا جایگاه‌های خالی را درآمدزا کنید.</p>
+        <a href="#" class="btn btn-outline btn-sm">آگهی فضای خود ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST ===== -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">اعتماد و امنیت</span>
+      <h2>امنیت شما اولویت ماست</h2>
+      <p class="lead mt-2">مارکت‌پلیسی تأیید شده، شفاف و قانونمند.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">🛡️</div>
+        <div>
+          <h4>احراز هویت</h4>
+          <p>هر متخصص در گلوبوک باید پیش از فعال‌سازی هویت خود را تأیید کند. همیشه می‌دانید با چه کسی رزرو می‌کنید.</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🏅</div>
+        <div>
+          <h4>مدارک حرفه‌ای</h4>
+          <p>ارائه‌دهندگان مدارک و پورتفولیوی حرفه‌ای آپلود می‌کنند. تیم ما هر درخواست را به‌صورت دستی بررسی می‌کند.</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">⭐</div>
+        <div>
+          <h4>فقط نظرات تأیید شده</h4>
+          <p>تنها مشتریانی که رزرو واقعی داشته‌اند می‌توانند نظر بگذارند. نظر جعلی از نظر فنی در پلتفرم ما غیرممکن است.</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">⚖️</div>
+        <div>
+          <h4>چارچوب قانونی</h4>
+          <p>گلوبوک به‌عنوان واسطه مارکت‌پلیس عمل می‌کند. تمام مسئولیت‌های قانونی ارائه خدمات بر عهده متخصصان دارای مجوز است.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">نظرات کاربران</span>
+      <h2>مورد علاقه مشتریان و متخصصان</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">«گلوبوک نحوه مدیریت سالنم را کاملاً متحول کرد. فقط ردیابی پورسانت در هفته چند ساعت برایم وقت می‌گذارد. مشتریانم عاشق سیستم رزرو آسان هستند!»</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">س</div>
+          <div>
+            <div class="author-name">سارا احمدی</div>
+            <div class="author-role">صاحب سالن · تهران</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">«از یک اپ دیگر تغییر دادم و دیگه برنگشتم. قابلیت امتیاز وفاداری مشتریانم رو برمی‌گردونه و صفر کمیسیون برای مشتریان قدیمی واقعاً هوشمندانه است!»</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">م</div>
+          <div>
+            <div class="author-name">مجتبی کریمی</div>
+            <div class="author-role">آرایشگر حرفه‌ای · اصفهان</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">«به‌عنوان مشتری، پیدا کردن و رزرو خدمات در منزل هرگز این‌قدر آسان نبوده. دوست دارم که فقط نظرات افراد واقعی را می‌توانم بخوانم!»</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">ن</div>
+          <div>
+            <div class="author-name">نیلوفر رضایی</div>
+            <div class="author-role">مشتری · مشهد</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APP SECTION ===== -->
+<section class="section app-section">
+  <div class="container" style="position:relative; z-index:1;">
+    <span class="section-label" style="background:rgba(255,255,255,0.15); color:white;">دانلود اپلیکیشن</span>
+    <h2 style="color:white; margin-top:12px;">زیبایی در جیب شما</h2>
+    <p class="lead" style="color:rgba(255,255,255,0.75); max-width:500px; margin: 12px auto 0;">
+      رزرو نوبت، مدیریت امتیاز وفاداری، مدیریت کسب‌وکار — همه از گوشی‌تان.
+    </p>
+    <div class="app-buttons">
+      <div class="app-btn">
+        <div class="app-btn-icon">🍎</div>
+        <div class="app-btn-text">
+          <small>دانلود از</small>
+          <strong>App Store</strong>
+        </div>
+      </div>
+      <div class="app-btn">
+        <div class="app-btn-icon">▶️</div>
+        <div class="app-btn-text">
+          <small>دریافت از</small>
+          <strong>Google Play</strong>
+        </div>
+      </div>
+      <div class="app-btn">
+        <div class="app-btn-icon">📦</div>
+        <div class="app-btn-text">
+          <small>دانلود مستقیم</small>
+          <strong>فایل APK</strong>
+        </div>
+      </div>
+    </div>
+    <div class="app-stats-row">
+      <div class="app-stat">
+        <div class="app-stat-num">۴.۹ ⭐</div>
+        <div class="app-stat-label">امتیاز اپ استور</div>
+      </div>
+      <div class="app-stat">
+        <div class="app-stat-num">۲M+</div>
+        <div class="app-stat-label">بار دانلود</div>
+      </div>
+      <div class="app-stat">
+        <div class="app-stat-num">رایگان</div>
+        <div class="app-stat-label">همیشه برای مشتریان</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <a href="index-fa.html" class="navbar-brand" style="color:white;">
+            <div class="brand-icon">✨</div>
+            گلوبوک
+          </a>
+          <p style="color:rgba(255,255,255,0.5);">مارکت‌پلیس کامل زیبایی و سلامت. متصل‌کننده مشتریان با بهترین متخصصان در سراسر جهان.</p>
+        </div>
+        <div class="footer-socials">
+          <div class="social-btn">📘</div>
+          <div class="social-btn">📸</div>
+          <div class="social-btn">🐦</div>
+          <div class="social-btn">💼</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">برای مشتریان</div>
+        <div class="footer-links">
+          <a href="#">پیدا کردن سالن</a>
+          <a href="#">مرور خدمات</a>
+          <a href="#">کارت هدیه</a>
+          <a href="#">برنامه وفاداری</a>
+          <a href="#">دانلود اپ</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">برای کسب‌وکار</div>
+        <div class="footer-links">
+          <a href="pages/for-business-fa.html">شروع رایگان</a>
+          <a href="#">زمان‌بندی و POS</a>
+          <a href="#">ابزارهای پورسانت</a>
+          <a href="#">اشتراک‌ها</a>
+          <a href="#">B2B مارکت‌پلیس</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">شرکت</div>
+        <div class="footer-links">
+          <a href="#">درباره ما</a>
+          <a href="#">استخدام</a>
+          <a href="#">وبلاگ</a>
+          <a href="#">مرکز راهنما</a>
+          <a href="#">تماس با ما</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ۱۴۰۵ گلوبوک. تمام حقوق محفوظ است.</span>
+      <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+        <a href="#" style="color:rgba(255,255,255,0.4); font-size:13px;">حریم خصوصی</a>
+        <a href="#" style="color:rgba(255,255,255,0.4); font-size:13px;">شرایط استفاده</a>
+        <a href="#" style="color:rgba(255,255,255,0.4); font-size:13px;">سیاست کوکی</a>
+      </div>
+      <a href="index.html" style="color:#C4B5FD; font-size:13px;">🌐 English</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+(function() {
+  const token = localStorage.getItem('access_token');
+  if (!token) return;
+  fetch('http://localhost/api/v1/auth/me', {
+    headers: { Authorization: 'Bearer ' + token }
+  }).then(r => r.ok ? r.json() : null).then(user => {
+    if (!user) return;
+    const name = user.full_name || user.email;
+    const d = document.getElementById('nav-auth-desktop');
+    const ud = document.getElementById('nav-user-desktop');
+    const un = document.getElementById('nav-user-name');
+    const m = document.getElementById('nav-auth-mobile');
+    const um = document.getElementById('nav-user-mobile');
+    const unm = document.getElementById('nav-user-name-m');
+    if (d) d.style.display = 'none';
+    if (ud) { ud.style.display = 'flex'; }
+    if (un) un.textContent = '👤 ' + name;
+    if (m) m.style.display = 'none';
+    if (um) um.style.display = 'block';
+    if (unm) unm.textContent = name;
+  }).catch(() => {});
+})();
+
+function navLogout() {
+  const token = localStorage.getItem('access_token');
+  fetch('http://localhost/api/v1/auth/logout', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + token }
+  }).catch(() => {}).finally(() => {
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('refresh_token');
+    location.reload();
+  });
+}
+</script>
+</body>
+</html>

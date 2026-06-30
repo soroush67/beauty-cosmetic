@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}داشبورد | Flask Auth{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2>داشبورد</h2>
+        {% if current_user.is_authenticated %}
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h5 class="card-title">خوش آمدید، {{ current_user.username }}!</h5>
+                    <p class="card-text">آخرین ورود: {{ current_user.last_login_at or 'اولین ورود' }}</p>
+                    <a href="{{ url_for('auth.profile') }}" class="btn btn-primary">مشاهده پروفایل</a>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-warning">لطفاً <a href="{{ url_for('auth.login') }}">وارد شوید</a>.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

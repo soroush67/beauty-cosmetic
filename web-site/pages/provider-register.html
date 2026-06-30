@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowBook — ثبت‌نام سرویس‌دهندگان</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #7C3AED; --pink: #EC4899;
+      --bg: #F5F3FF; --card: #fff; --text: #1F2937;
+      --muted: #6B7280; --border: #E5E7EB;
+      --error: #EF4444; --success: #10B981;
+    }
+    body { font-family: 'Vazirmatn', sans-serif; background: var(--bg); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+
+    .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; text-decoration: none; }
+    .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--pink)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .logo-text { font-size: 22px; font-weight: 700; color: var(--text); }
+    .logo-text span { color: var(--primary); }
+
+    .card { background: var(--card); border-radius: 20px; padding: 36px 40px; width: 100%; max-width: 560px; box-shadow: 0 10px 40px rgba(124,58,237,0.1); }
+    h2 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+
+    .steps { display: flex; align-items: center; margin-bottom: 32px; }
+    .step { display: flex; align-items: center; gap: 8px; flex: 1; }
+    .step-num { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; background: var(--border); color: var(--muted); transition: all 0.3s; flex-shrink: 0; }
+    .step.active .step-num { background: linear-gradient(135deg, var(--primary), var(--pink)); color: white; }
+    .step.done .step-num { background: var(--success); color: white; }
+    .step-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .step.active .step-label { color: var(--primary); font-weight: 600; }
+    .step.done .step-label { color: var(--success); }
+    .step-line { flex: 1; height: 2px; background: var(--border); margin: 0 8px; }
+    .step-line.done { background: var(--success); }
+
+    .form-group { margin-bottom: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    label { display: block; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="tel"], select {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 14px; font-family: inherit; color: var(--text); transition: border-color 0.2s; outline: none; background: #fff;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+    select { cursor: pointer; }
+
+    .check-group { margin-bottom: 18px; }
+    .check-label-h { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 10px; display: block; }
+    .check-cards { display: flex; flex-direction: column; gap: 10px; }
+    .check-card { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; transition: all 0.2s; user-select: none; }
+    .check-card:hover { border-color: var(--primary); background: #F5F3FF; }
+    .check-card.selected { border-color: var(--primary); background: #F5F3FF; }
+    .check-card input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+    .check-card-title { font-size: 14px; font-weight: 600; color: var(--text); }
+    .check-card-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cat-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; transition: all 0.2s; user-select: none; }
+    .cat-item:hover { border-color: var(--primary); }
+    .cat-item.selected { border-color: var(--primary); background: #F5F3FF; }
+    .cat-item input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; pointer-events: none; }
+    .cat-icon { font-size: 20px; }
+    .cat-name { font-size: 13px; font-weight: 500; color: var(--text); }
+
+    .btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--primary), var(--pink)); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: opacity 0.2s; margin-top: 8px; font-family: inherit; }
+    .btn:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: #F5F3FF; opacity: 1; }
+    .btn-row { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin-top: 8px; }
+
+    .alert { padding: 12px 16px; border-radius: 10px; font-size: 14px; margin-bottom: 18px; display: none; line-height: 1.6; }
+    .alert.error { background: #FEF2F2; color: var(--error); border: 1px solid #FECACA; display: block; }
+    .alert.success { background: #ECFDF5; color: var(--success); border: 1px solid #A7F3D0; display: block; }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.4); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-left: 6px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .back { display: block; text-align: center; margin-top: 20px; color: var(--muted); font-size: 14px; text-decoration: none; }
+    .back:hover { color: var(--primary); }
+
+    .success-box { text-align: center; padding: 20px 0; }
+    .success-icon { font-size: 60px; margin-bottom: 16px; }
+    .success-box h3 { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .success-box p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+
+    .pass-hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+  </style>
+</head>
+<body>
+
+<a href="/" class="logo">
+  <div class="logo-icon">✨</div>
+  <div class="logo-text">Glow<span>Book</span></div>
+</a>
+
+<div class="card">
+
+  <div class="steps" id="stepsBar">
+    <div class="step active" id="s1">
+      <div class="step-num">۱</div>
+      <div class="step-label">اطلاعات پایه</div>
+    </div>
+    <div class="step-line" id="line1"></div>
+    <div class="step" id="s2">
+      <div class="step-num">۲</div>
+      <div class="step-label">خدمات و حساب</div>
+    </div>
+  </div>
+
+  <div class="alert" id="alertBox"></div>
+
+  <!-- ════════ STEP 1 ════════ -->
+  <div class="pane active" id="pane1">
+    <h2>ثبت‌نام سرویس‌دهنده</h2>
+    <p class="subtitle">اطلاعات فردی و حرفه‌ای خود را وارد کنید</p>
+
+    <div class="form-row">
+      <div class="form-group" style="margin-bottom:0">
+        <label>نام</label>
+        <input type="text" id="firstName" placeholder="علی" />
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label>نام‌خانوادگی</label>
+        <input type="text" id="lastName" placeholder="احمدی" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>شماره تلفن</label>
+      <input type="tel" id="phone" placeholder="09123456789" dir="ltr" />
+    </div>
+
+    <div class="form-group">
+      <label>آدرس</label>
+      <input type="text" id="address" placeholder="خیابان، پلاک، واحد" />
+    </div>
+
+    <div class="form-group">
+      <label>شهر</label>
+      <select id="city">
+        <option value="">— شهر خود را انتخاب کنید —</option>
+        <optgroup label="استان تهران">
+          <option>تهران</option><option>کرج</option><option>اسلامشهر</option><option>ری</option><option>شهریار</option>
+        </optgroup>
+        <optgroup label="استان خراسان رضوی">
+          <option>مشهد</option><option>نیشابور</option><option>سبزوار</option><option>تربت حیدریه</option>
+        </optgroup>
+        <optgroup label="استان اصفهان">
+          <option>اصفهان</option><option>کاشان</option><option>خمینی‌شهر</option><option>نجف‌آباد</option>
+        </optgroup>
+        <optgroup label="استان فارس">
+          <option>شیراز</option><option>مرودشت</option><option>جهرم</option><option>کازرون</option>
+        </optgroup>
+        <optgroup label="استان آذربایجان شرقی">
+          <option>تبریز</option><option>مراغه</option><option>میاندوآب</option><option>اهر</option>
+        </optgroup>
+        <optgroup label="استان خوزستان">
+          <option>اهواز</option><option>آبادان</option><option>خرمشهر</option><option>دزفول</option><option>بهبهان</option>
+        </optgroup>
+        <optgroup label="استان البرز">
+          <option>کرج</option><option>فردیس</option><option>نظرآباد</option>
+        </optgroup>
+        <optgroup label="استان قم">
+          <option>قم</option>
+        </optgroup>
+        <optgroup label="استان کرمانشاه">
+          <option>کرمانشاه</option><option>اسلام‌آباد غرب</option><option>سنقر</option>
+        </optgroup>
+        <optgroup label="استان آذربایجان غربی">
+          <option>ارومیه</option><option>خوی</option><option>مهاباد</option><option>بوکان</option>
+        </optgroup>
+        <optgroup label="استان گیلان">
+          <option>رشت</option><option>انزلی</option><option>لاهیجان</option><option>لنگرود</option>
+        </optgroup>
+        <optgroup label="استان سیستان و بلوچستان">
+          <option>زاهدان</option><option>زابل</option><option>ایرانشهر</option><option>چابهار</option>
+        </optgroup>
+        <optgroup label="استان همدان">
+          <option>همدان</option><option>ملایر</option><option>نهاوند</option>
+        </optgroup>
+        <optgroup label="استان کرمان">
+          <option>کرمان</option><option>رفسنجان</option><option>جیرفت</option><option>سیرجان</option>
+        </optgroup>
+        <optgroup label="استان مرکزی">
+          <option>اراک</option><option>ساوه</option><option>خمین</option>
+        </optgroup>
+        <optgroup label="استان هرمزگان">
+          <option>بندرعباس</option><option>میناب</option><option>قشم</option><option>بندرلنگه</option>
+        </optgroup>
+        <optgroup label="استان اردبیل">
+          <option>اردبیل</option><option>پارس‌آباد</option><option>مشگین‌شهر</option>
+        </optgroup>
+        <optgroup label="استان یزد">
+          <option>یزد</option><option>میبد</option><option>اردکان</option>
+        </optgroup>
+        <optgroup label="استان قزوین">
+          <option>قزوین</option><option>تاکستان</option>
+        </optgroup>
+        <optgroup label="استان زنجان">
+          <option>زنجان</option><option>ابهر</option>
+        </optgroup>
+        <optgroup label="استان کردستان">
+          <option>سنندج</option><option>سقز</option><option>مریوان</option><option>بانه</option>
+        </optgroup>
+        <optgroup label="استان گلستان">
+          <option>گرگان</option><option>گنبد کاووس</option><option>علی‌آباد</option>
+        </optgroup>
+        <optgroup label="استان مازندران">
+          <option>ساری</option><option>بابل</option><option>آمل</option><option>قائمشهر</option><option>نوشهر</option>
+        </optgroup>
+        <optgroup label="استان بوشهر">
+          <option>بوشهر</option><option>برازجان</option>
+        </optgroup>
+        <optgroup label="استان لرستان">
+          <option>خرم‌آباد</option><option>بروجرد</option><option>دورود</option>
+        </optgroup>
+        <optgroup label="استان خراسان شمالی">
+          <option>بجنورد</option><option>شیروان</option>
+        </optgroup>
+        <optgroup label="استان خراسان جنوبی">
+          <option>بیرجند</option><option>قاین</option>
+        </optgroup>
+        <optgroup label="استان ایلام">
+          <option>ایلام</option><option>ایوان</option>
+        </optgroup>
+        <optgroup label="استان چهارمحال و بختیاری">
+          <option>شهرکرد</option><option>بروجن</option>
+        </optgroup>
+        <optgroup label="استان کهگیلویه و بویراحمد">
+          <option>یاسوج</option><option>گچساران</option>
+        </optgroup>
+        <optgroup label="استان سمنان">
+          <option>سمنان</option><option>شاهرود</option><option>دامغان</option>
+        </optgroup>
+        <optgroup label="استان گیلان">
+          <option>رشت</option><option>لاهیجان</option>
+        </optgroup>
+        <optgroup label="استان خراسان رضوی">
+          <option>مشهد</option><option>تربت جام</option>
+        </optgroup>
+        <optgroup label="استان البرز">
+          <option>هشتگرد</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>نوع فعالیت</label>
+      <select id="providerType">
+        <option value="female">آرایشگر زنانه</option>
+        <option value="male">آرایشگر مردانه</option>
+      </select>
+    </div>
+
+    <div class="check-group">
+      <span class="check-label-h">مدارک و مجوزها</span>
+      <div class="check-cards">
+        <div class="check-card" id="card-license" onclick="toggleCard('hasLicense','card-license')">
+          <input type="checkbox" id="hasLicense" onclick="event.stopPropagation()" onchange="syncCard('card-license',this.checked)" />
+          <div>
+            <div class="check-card-title">🎓 جواز آرایشگری</div>
+            <div class="check-card-desc">گواهینامه یا دیپلم آرایشگری معتبر دارم</div>
+          </div>
+        </div>
+        <div class="check-card" id="card-permit" onclick="toggleCard('hasPermit','card-permit')">
+          <input type="checkbox" id="hasPermit" onclick="event.stopPropagation()" onchange="syncCard('card-permit',this.checked)" />
+          <div>
+            <div class="check-card-title">📋 جواز کسب</div>
+            <div class="check-card-desc">پروانه کسب معتبر از اتحادیه دارم</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" onclick="goStep2()">بعدی ←</button>
+  </div>
+
+  <!-- ════════ STEP 2 ════════ -->
+  <div class="pane" id="pane2">
+    <h2>خدمات و حساب کاربری</h2>
+    <p class="subtitle">حداقل یک خدمت انتخاب کنید</p>
+
+    <div class="check-group">
+      <span class="check-label-h">خدمات ارائه‌شده</span>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+
+    <div class="form-group">
+      <label>آدرس ایمیل</label>
+      <input type="email" id="email" placeholder="example@email.com" dir="ltr" />
+    </div>
+
+    <div class="form-group">
+      <label>رمز عبور</label>
+      <input type="password" id="password" placeholder="مثال: Ali@12345" dir="ltr" />
+      <div class="pass-hint">حداقل ۸ کاراکتر، شامل یک حرف بزرگ انگلیسی و یک عدد</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="goStep1()">← قبلی</button>
+      <button class="btn" id="submitBtn" onclick="handleSubmit()">ثبت‌نام</button>
+    </div>
+  </div>
+
+  <!-- ════════ SUCCESS ════════ -->
+  <div class="pane" id="paneSuccess">
+    <div class="success-box">
+      <div class="success-icon">⏳</div>
+      <h3>ثبت‌نام انجام شد!</h3>
+      <p>
+        حساب شما با موفقیت ایجاد شد.<br/><br/>
+        <strong style="color:#7C3AED;">در انتظار تأیید ادمین</strong><br/><br/>
+        پروفایل شما در صف بررسی تیم GlowBook قرار گرفت.<br/>
+        پس از تأیید، پروفایل‌تان برای مشتریان نمایش داده می‌شود<br/>
+        و می‌توانید رزرو دریافت کنید.<br/><br/>
+        <span style="font-size:13px;color:#6B7280;">معمولاً این فرآیند ۲۴ تا ۴۸ ساعت طول می‌کشد.</span>
+      </p>
+      <a href="/" class="btn" style="display:block;text-decoration:none;text-align:center;padding:13px;margin-bottom:12px;">بازگشت به صفحه اصلی</a>
+    </div>
+  </div>
+
+</div>
+
+<a href="/" class="back">← بازگشت به صفحه اصلی</a>
+
+<script>
+  const API = 'http://localhost/api/v1';
+
+  const CATEGORIES = [
+    { id: 'hair_styling',     icon: '💇', name: 'آرایش مو' },
+    { id: 'makeup',           icon: '💄', name: 'میکاپ و آرایش' },
+    { id: 'nail_services',    icon: '💅', name: 'ناخن' },
+    { id: 'eyebrow_lash',     icon: '👁️', name: 'ابرو و مژه' },
+    { id: 'skincare',         icon: '🧖', name: 'پاکسازی پوست' },
+    { id: 'massage',          icon: '💆', name: 'ماساژ' },
+    { id: 'hair_removal',     icon: '🪒', name: 'اپیلاسیون' },
+    { id: 'permanent_makeup', icon: '✒️', name: 'آرایش دائم' },
+    { id: 'bridal_makeup',    icon: '👰', name: 'آرایش عروس' },
+    { id: 'hair_color',       icon: '🎨', name: 'رنگ و کراتین' },
+  ];
+
+  // Build categories
+  const grid = document.getElementById('catGrid');
+  CATEGORIES.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'cat-item';
+    el.dataset.id = c.id;
+    el.innerHTML = `<input type="checkbox" value="${c.id}" /><span class="cat-icon">${c.icon}</span><span class="cat-name">${c.name}</span>`;
+    el.addEventListener('click', () => {
+      const cb = el.querySelector('input');
+      cb.checked = !cb.checked;
+      el.classList.toggle('selected', cb.checked);
+    });
+    grid.appendChild(el);
+  });
+
+  function toggleCard(inputId, cardId) {
+    const cb = document.getElementById(inputId);
+    cb.checked = !cb.checked;
+    document.getElementById(cardId).classList.toggle('selected', cb.checked);
+  }
+  function syncCard(cardId, checked) {
+    document.getElementById(cardId).classList.toggle('selected', checked);
+  }
+
+  // Parse FastAPI errors — detail can be string OR array of validation errors
+  function parseError(data, fallback) {
+    if (!data) return fallback;
+    if (typeof data.detail === 'string') return data.detail;
+    if (Array.isArray(data.detail)) {
+      return data.detail.map(e => e.msg || JSON.stringify(e)).join(' | ');
+    }
+    return fallback;
+  }
+
+  function showAlert(msg, type = 'error') {
+    const el = document.getElementById('alertBox');
+    el.textContent = msg;
+    el.className = 'alert ' + type;
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function hideAlert() { document.getElementById('alertBox').className = 'alert'; }
+
+  function goStep1() {
+    hideAlert();
+    document.getElementById('pane1').classList.add('active');
+    document.getElementById('pane2').classList.remove('active');
+    document.getElementById('s1').className = 'step active';
+    document.getElementById('s2').className = 'step';
+    document.getElementById('line1').className = 'step-line';
+  }
+
+  function goStep2() {
+    hideAlert();
+    if (!document.getElementById('firstName').value.trim()) return showAlert('نام را وارد کنید');
+    if (!document.getElementById('lastName').value.trim()) return showAlert('نام‌خانوادگی را وارد کنید');
+    if (!document.getElementById('phone').value.trim()) return showAlert('شماره تلفن را وارد کنید');
+    if (!document.getElementById('address').value.trim()) return showAlert('آدرس را وارد کنید');
+    if (!document.getElementById('city').value) return showAlert('شهر خود را انتخاب کنید');
+
+    document.getElementById('pane1').classList.remove('active');
+    document.getElementById('pane2').classList.add('active');
+    document.getElementById('s1').className = 'step done';
+    document.getElementById('s2').className = 'step active';
+    document.getElementById('line1').className = 'step-line done';
+  }
+
+  async function handleSubmit() {
+    hideAlert();
+
+    const selectedCats = [...document.querySelectorAll('#catGrid input:checked')].map(c => c.value);
+    if (selectedCats.length === 0) return showAlert('حداقل یک خدمت انتخاب کنید');
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    if (!email) return showAlert('آدرس ایمیل را وارد کنید');
+    if (!password) return showAlert('رمز عبور را وارد کنید');
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = 'در حال ثبت‌نام<span class="spinner"></span>';
+
+    const fullName = document.getElementById('firstName').value.trim() + ' ' + document.getElementById('lastName').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const address  = document.getElementById('address').value.trim();
+    const city     = document.getElementById('city').value;
+    const providerType = document.getElementById('providerType').value;
+    const hasLicense   = document.getElementById('hasLicense').checked;
+    const hasPermit    = document.getElementById('hasPermit').checked;
+
+    try {
+      // 1. Create user account
+      const regRes = await fetch(`${API}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ full_name: fullName, email, password }),
+      });
+      const regData = await regRes.json();
+      if (!regRes.ok) throw new Error(parseError(regData, 'خطا در ایجاد حساب کاربری'));
+
+      // 2. Login
+      const loginRes = await fetch(`${API}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      const loginData = await loginRes.json();
+      if (!loginRes.ok) throw new Error(parseError(loginData, 'خطا در ورود به حساب'));
+      const token = loginData.access_token;
+
+      // 3. Create provider profile
+      const provRes = await fetch(`${API}/providers`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({
+          business_name: fullName,
+          address, city, phone,
+          categories: selectedCats,
+          provider_type: providerType,
+          has_cosmetology_license: hasLicense,
+          has_business_permit: hasPermit,
+          service_type: 'in_salon',
+        }),
+      });
+      const provData = await provRes.json();
+      if (!provRes.ok) throw new Error(parseError(provData, 'خطا در ثبت پروفایل'));
+
+      // Do NOT save token — provider must wait for admin approval before logging in
+      document.getElementById('pane2').classList.remove('active');
+      document.getElementById('paneSuccess').classList.add('active');
+      document.getElementById('stepsBar').style.display = 'none';
+      hideAlert();
+
+    } catch (err) {
+      showAlert(err.message);
+      btn.disabled = false;
+      btn.innerHTML = 'ثبت‌نام';
+    }
+  }
+</script>
+</body>
+</html>

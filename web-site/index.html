@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowBook – Beauty & Wellness Marketplace</title>
+  <meta name="description" content="Book top-rated salons, spas, barbers, and wellness professionals near you. Powered by GlowBook SaaS platform for beauty businesses." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-icon">✨</div>
+        GlowBook
+      </a>
+
+      <div class="navbar-nav">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#how-it-works" class="nav-link">How it works</a>
+        <a href="#for-business" class="nav-link">For Business</a>
+        <a href="/pages/provider-register.html" class="nav-link" style="color:#7C3AED;font-weight:600;">✦ Join as Provider</a>
+        <div class="nav-divider"></div>
+        <a href="index-fa.html" class="lang-switcher" title="نسخه فارسی" style="padding:7px 12px;font-size:13px;gap:4px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          FA
+        </a>
+        <div id="nav-auth-desktop" style="display:flex;align-items:center;gap:8px;">
+          <a href="/pages/auth.html" class="btn btn-outline btn-sm">Log in</a>
+          <a href="/pages/auth.html#register" class="btn btn-primary btn-sm">Sign up free</a>
+        </div>
+        <div id="nav-user-desktop" style="display:none;align-items:center;gap:8px;">
+          <span id="nav-user-name" style="font-weight:600;font-size:13px;color:#1F2937;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+          <button onclick="navLogout()" style="font-size:12px;padding:6px 12px;border:1.5px solid #7C3AED;border-radius:8px;background:transparent;color:#7C3AED;cursor:pointer;font-family:inherit;font-weight:600;white-space:nowrap;">Log out</button>
+        </div>
+      </div>
+
+      <div class="navbar-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" class="mobile-nav-link">Services</a>
+    <a href="#how-it-works" class="mobile-nav-link">How it works</a>
+    <a href="#for-business" class="mobile-nav-link">For Business</a>
+    <a href="/pages/provider-register.html" class="mobile-nav-link" style="color:#7C3AED;font-weight:600;">✦ Join as Provider</a>
+    <a href="index-fa.html" class="mobile-nav-link">🌐 فارسی</a>
+    <div class="mobile-nav-divider"></div>
+    <div id="nav-auth-mobile">
+      <a href="/pages/auth.html" class="btn btn-outline" style="text-align:center">Log in</a>
+      <a href="/pages/auth.html#register" class="btn btn-primary" style="text-align:center">Sign up free</a>
+    </div>
+    <div id="nav-user-mobile" style="display:none;padding:8px 0;">
+      <span id="nav-user-name-m" style="display:block;font-weight:600;font-size:14px;color:#1F2937;margin-bottom:8px;"></span>
+      <button onclick="navLogout()" style="width:100%;padding:10px;border:1.5px solid #7C3AED;border-radius:8px;background:transparent;color:#7C3AED;cursor:pointer;font-family:inherit;font-weight:500;">Log out</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Trusted by 130,000+ beauty professionals
+        </div>
+        <h1 class="hero-title">
+          Book Your Perfect<br>
+          <span>Beauty Experience</span>
+        </h1>
+        <p class="hero-subtitle">
+          Discover top-rated salons, barbers, spas, and wellness professionals near you. At-home or in-salon — your choice.
+        </p>
+
+        <!-- Service Type Toggle -->
+        <div style="display:flex; gap:8px; margin-bottom:16px;">
+          <button class="service-toggle-btn btn btn-sm btn-primary active" style="border-radius:100px;">🏪 In-Salon</button>
+          <button class="service-toggle-btn btn btn-sm btn-outline" style="border-color:rgba(255,255,255,0.4); color:white; border-radius:100px;">🏠 At-Home</button>
+        </div>
+
+        <div class="hero-search">
+          <div class="hero-search-input">
+            <svg width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <input type="text" placeholder="City or neighborhood…" id="searchLocation"/>
+          </div>
+          <div class="hero-search-divider"></div>
+          <div class="hero-search-input">
+            <svg width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" placeholder="Haircut, massage, nails…" id="searchService"/>
+          </div>
+          <button class="search-btn">
+            <svg width="18" height="18" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Search
+          </button>
+        </div>
+
+        <div class="hero-tags">
+          <span class="hero-tag">💇 Haircut</span>
+          <span class="hero-tag">💅 Nails</span>
+          <span class="hero-tag">🧖 Facial</span>
+          <span class="hero-tag">💆 Massage</span>
+          <span class="hero-tag">💄 Makeup</span>
+          <span class="hero-tag">🪒 Barber</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div style="position:relative; padding: 20px 40px 20px 20px;">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <div class="salon-avatar">💆</div>
+              <div class="salon-info">
+                <h4>Luxe Beauty Studio</h4>
+                <p>Hair · Nails · Skincare</p>
+              </div>
+              <div class="salon-rating">⭐ 4.9 <span style="color:#9CA3AF; font-weight:400;">(218)</span></div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
+              <span class="verified-badge">✅ Verified</span>
+              <span class="salon-tag">Certified Pro</span>
+              <span class="salon-tag">2.4 km</span>
+            </div>
+            <div class="service-slots">
+              <div class="service-slot">
+                <span>Haircut & Blowout</span>
+                <span class="slot-time">Today 2:00pm</span>
+                <span class="slot-price">$45</span>
+              </div>
+              <div class="service-slot">
+                <span>Full Manicure</span>
+                <span class="slot-time">Today 4:30pm</span>
+                <span class="slot-price">$35</span>
+              </div>
+              <div class="service-slot">
+                <span>Deep Facial</span>
+                <span class="slot-time">Tomorrow 10am</span>
+                <span class="slot-price">$80</span>
+              </div>
+            </div>
+            <div class="book-now-btn">Book Now — Instant Confirmation</div>
+          </div>
+
+          <div class="floating-badge floating-badge-1">
+            <span class="fb-icon">🎉</span>
+            <div>
+              <strong style="font-size:14px; display:block;">New booking!</strong>
+              <span style="color:#6B7280; font-size:12px;">Just now · $45</span>
+            </div>
+          </div>
+          <div class="floating-badge floating-badge-2">
+            <span class="fb-icon">⭐</span>
+            <div>
+              <strong style="font-size:14px; display:block;">5 Star Review</strong>
+              <span style="color:#6B7280; font-size:12px;">"Amazing service!"</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number" data-target="1" data-suffix="B+" data-float="false">0</div>
+        <div class="stat-label">Appointments Booked</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="130" data-suffix="K+">0</div>
+        <div class="stat-label">Partner Businesses</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="120" data-suffix="+">0</div>
+        <div class="stat-label">Countries Served</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="450" data-suffix="K+">0</div>
+        <div class="stat-label">Stylists & Professionals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section id="services" class="section bg-light">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Browse by Category</span>
+      <h2>Find Any Beauty Service</h2>
+      <p class="lead mt-2">From hair and nails to massage and wellness — all in one place.</p>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card">
+        <div class="category-icon">💇</div>
+        <span class="category-name">Haircut & Styling</span>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">💅</div>
+        <span class="category-name">Nails & Manicure</span>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🧖</div>
+        <span class="category-name">Facial & Skincare</span>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">💆</div>
+        <span class="category-name">Massage & Spa</span>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">💄</div>
+        <span class="category-name">Makeup & Beauty</span>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🪒</div>
+        <span class="category-name">Barber & Grooming</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how-it-works" class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">How It Works</span>
+      <h2>Book in 3 Simple Steps</h2>
+      <p class="lead mt-2">Getting the perfect appointment has never been easier.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <div class="step-icon">🔍</div>
+        <h3 class="step-title">Search</h3>
+        <p class="step-desc">Browse nearby salons and professionals. Filter by service, price, rating, and availability. Toggle between in-salon and at-home options.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <div class="step-icon">📅</div>
+        <h3 class="step-title">Book Instantly</h3>
+        <p class="step-desc">View real-time availability and book instantly. No phone calls needed. Get instant confirmation and automatic reminders.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <div class="step-icon">✨</div>
+        <h3 class="step-title">Enjoy & Review</h3>
+        <p class="step-desc">Experience your service, pay securely through the app, and leave a verified review. Earn loyalty points with every visit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED SALONS ===== -->
+<section class="section bg-light">
+  <div class="container">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+      <div>
+        <span class="section-label">Top Rated</span>
+        <h2>Featured Salons Near You</h2>
+      </div>
+      <a href="#" class="btn btn-outline">View all →</a>
+    </div>
+    <div class="salons-grid">
+      <div class="salon-card">
+        <div class="salon-cover">
+          <span class="salon-cover-icon">💇</span>
+          <span class="salon-cover-badge">⚡ Available Today</span>
+        </div>
+        <div class="salon-card-body">
+          <div class="salon-card-header">
+            <h3 class="salon-card-name">Luxe Hair Studio</h3>
+            <div class="salon-card-rating">⭐ 4.9 <span style="color:#9CA3AF; font-weight:400; font-size:12px;">(312)</span></div>
+          </div>
+          <p class="salon-card-type">Hair · Color · Styling</p>
+          <div class="salon-card-tags">
+            <span class="salon-tag">✅ Verified</span>
+            <span class="salon-tag">In-Salon</span>
+            <span class="salon-tag">At-Home</span>
+          </div>
+          <div class="salon-card-footer">
+            <span class="salon-card-location">📍 1.2 km · Downtown</span>
+            <span class="salon-card-price">From $35</span>
+          </div>
+        </div>
+      </div>
+      <div class="salon-card">
+        <div class="salon-cover salon-cover-2">
+          <span class="salon-cover-icon">💅</span>
+          <span class="salon-cover-badge">🏆 Top Rated</span>
+        </div>
+        <div class="salon-card-body">
+          <div class="salon-card-header">
+            <h3 class="salon-card-name">Nail Artistry Co.</h3>
+            <div class="salon-card-rating">⭐ 4.8 <span style="color:#9CA3AF; font-weight:400; font-size:12px;">(195)</span></div>
+          </div>
+          <p class="salon-card-type">Nails · Gel · Nail Art</p>
+          <div class="salon-card-tags">
+            <span class="salon-tag">✅ Verified</span>
+            <span class="salon-tag">In-Salon</span>
+            <span class="salon-tag">🎁 Gift Cards</span>
+          </div>
+          <div class="salon-card-footer">
+            <span class="salon-card-location">📍 2.7 km · Midtown</span>
+            <span class="salon-card-price">From $28</span>
+          </div>
+        </div>
+      </div>
+      <div class="salon-card">
+        <div class="salon-cover salon-cover-3">
+          <span class="salon-cover-icon">🧖</span>
+          <span class="salon-cover-badge">🏠 At-Home Available</span>
+        </div>
+        <div class="salon-card-body">
+          <div class="salon-card-header">
+            <h3 class="salon-card-name">Serenity Spa & Wellness</h3>
+            <div class="salon-card-rating">⭐ 4.9 <span style="color:#9CA3AF; font-weight:400; font-size:12px;">(478)</span></div>
+          </div>
+          <p class="salon-card-type">Massage · Facial · Body Treatment</p>
+          <div class="salon-card-tags">
+            <span class="salon-tag">✅ Verified</span>
+            <span class="salon-tag">At-Home</span>
+            <span class="salon-tag">Membership</span>
+          </div>
+          <div class="salon-card-footer">
+            <span class="salon-card-location">📍 3.1 km · Uptown</span>
+            <span class="salon-card-price">From $60</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOR BUSINESS ===== -->
+<section id="for-business" class="section business-section">
+  <div class="container">
+    <div class="business-grid">
+      <div>
+        <span class="section-label" style="background:rgba(124,58,237,0.3); color:#C4B5FD;">For Professionals</span>
+        <h2 style="color:white; margin-top:8px;">Run Your Beauty Business Smarter</h2>
+        <p class="lead" style="color:rgba(255,255,255,0.65); margin-top:12px;">
+          A complete business management suite — free to use. Grow your client base while we handle the operations.
+        </p>
+        <div class="business-features">
+          <div class="business-feature">
+            <div class="feature-icon-box">📅</div>
+            <div class="feature-text">
+              <h4>Smart Scheduling & POS</h4>
+              <p>Frictionless calendar management with seamless in-app payment processing at checkout.</p>
+            </div>
+          </div>
+          <div class="business-feature">
+            <div class="feature-icon-box">💰</div>
+            <div class="feature-text">
+              <h4>Employee Commission Tracking</h4>
+              <p>Automated, customizable staff commission calculations — different rates for services vs. retail products.</p>
+            </div>
+          </div>
+          <div class="business-feature">
+            <div class="feature-icon-box">🔄</div>
+            <div class="feature-text">
+              <h4>Memberships & Subscriptions</h4>
+              <p>Create custom auto-billed monthly packages to generate predictable, recurring revenue.</p>
+            </div>
+          </div>
+          <div class="business-feature">
+            <div class="feature-icon-box">💌</div>
+            <div class="feature-text">
+              <h4>Automated Win-Back Campaigns</h4>
+              <p>Re-engage lost clients automatically with personalized promotions when they haven't booked in a while.</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:32px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="pages/for-business.html" class="btn btn-white btn-lg">Start for Free →</a>
+          <a href="#" class="btn btn-outline-white btn-lg">See all features</a>
+        </div>
+      </div>
+      <div>
+        <div class="business-dashboard">
+          <div class="dashboard-header">
+            <div class="dashboard-dot" style="background:#FF5F57;"></div>
+            <div class="dashboard-dot" style="background:#FFBD2E;"></div>
+            <div class="dashboard-dot" style="background:#28CA41;"></div>
+            <span style="color:rgba(255,255,255,0.4); font-size:13px; margin-left:8px;">GlowBook Dashboard</span>
+          </div>
+          <div class="dashboard-body">
+            <div class="dashboard-metric">
+              <div class="dashboard-metric-label">Today's Revenue</div>
+              <div class="dashboard-metric-value">$1,240</div>
+              <div class="dashboard-metric-change">↑ 18% vs last Monday</div>
+            </div>
+            <div class="dashboard-metrics-row">
+              <div class="mini-metric">
+                <div class="mini-metric-label">Appointments</div>
+                <div class="mini-metric-value">12 📅</div>
+              </div>
+              <div class="mini-metric">
+                <div class="mini-metric-label">New Clients</div>
+                <div class="mini-metric-value">4 ✨</div>
+              </div>
+              <div class="mini-metric">
+                <div class="mini-metric-label">Avg Rating</div>
+                <div class="mini-metric-value">4.9 ⭐</div>
+              </div>
+              <div class="mini-metric">
+                <div class="mini-metric-label">Commissions</div>
+                <div class="mini-metric-value">$186 💰</div>
+              </div>
+            </div>
+            <div class="appointments-list">
+              <div style="color:rgba(255,255,255,0.4); font-size:12px; font-weight:600; letter-spacing:0.06em; margin-bottom:4px;">TODAY'S SCHEDULE</div>
+              <div class="appointment-item">
+                <span class="appt-time">2:00pm</span>
+                <span class="appt-name">Sarah M. · Haircut</span>
+                <span class="appt-status status-confirmed">Confirmed</span>
+              </div>
+              <div class="appointment-item">
+                <span class="appt-time">3:30pm</span>
+                <span class="appt-name">Emily K. · Color</span>
+                <span class="appt-status status-pending">Pending</span>
+              </div>
+              <div class="appointment-item">
+                <span class="appt-time">5:00pm</span>
+                <span class="appt-name">Jessica L. · Manicure</span>
+                <span class="appt-status status-confirmed">Confirmed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Platform Features</span>
+      <h2>Everything You Need</h2>
+      <p class="lead mt-2">Built for both consumers and professionals.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">🎁</div>
+        <h3>Digital Gift Cards</h3>
+        <p>Clients can purchase and send digital gift cards via mobile. Balances apply automatically at POS, giving salons instant cash flow.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🏆</div>
+        <h3>Loyalty Points Program</h3>
+        <p>Customizable rewards system. Clients earn points for specific behaviors — including booking on slow days — visually tracked in the app.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🗺️</div>
+        <h3>Geofenced At-Home Services</h3>
+        <p>Professionals set service radius. Automated travel fee calculations ensure profitability for every mobile appointment.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📊</div>
+        <h3>Private Sales Dashboard</h3>
+        <p>Daily revenue summaries and popular service analytics — private to professionals. One-click export for your accountant.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">✅</div>
+        <h3>Verified Reviews Only</h3>
+        <p>Closed-loop review system. Only clients who completed a booking through the app can leave ratings — no fake reviews.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔐</div>
+        <h3>Identity & Qualification Check</h3>
+        <p>Providers must verify identity and upload certifications before activation. Quality assurance built in from day one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVENUE MODEL ===== -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Revenue Model</span>
+      <h2>Partner-Friendly &amp; Fair</h2>
+      <p class="lead mt-2">Transparent pricing that grows with your business.</p>
+    </div>
+    <div class="revenue-grid">
+      <div class="revenue-card">
+        <div class="revenue-card-icon">🤝</div>
+        <h4>Mandatory First Payment Only</h4>
+        <p>For every new client relationship found through GlowBook, only the first payment goes through the platform to track commissions accurately.</p>
+      </div>
+      <div class="revenue-card">
+        <div class="revenue-card-icon">🎯</div>
+        <h4>Zero Commission on Returning Clients</h4>
+        <p>Returning customers you manage through our tools incur zero platform commission. Your loyal clients stay yours.</p>
+      </div>
+      <div class="revenue-card">
+        <div class="revenue-card-icon">💳</div>
+        <h4>Flat-Rate Payment Processing</h4>
+        <p>A small flat-rate fee applies to transactions processed through our secure payment gateway. Simple and predictable.</p>
+      </div>
+      <div class="revenue-card">
+        <div class="revenue-card-icon">🌟</div>
+        <h4>Premium Visibility Packages</h4>
+        <p>Optional boosted marketplace placement, advertising slots, and premium features for businesses wanting more exposure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== B2B ===== -->
+<section class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Professional B2B</span>
+      <h2>Grow the Industry Together</h2>
+      <p class="lead mt-2">A professional collaboration environment built for beauty businesses.</p>
+    </div>
+    <div class="b2b-grid">
+      <div class="b2b-card">
+        <div class="b2b-card-icon">🎓</div>
+        <h3>Internship Opportunities</h3>
+        <p>Salons and studios can post internship openings. Students and new professionals can browse and apply directly through the platform.</p>
+        <a href="#" class="btn btn-outline btn-sm">Post an Internship →</a>
+      </div>
+      <div class="b2b-card">
+        <div class="b2b-card-icon">💺</div>
+        <h3>Workspace & Chair Rentals</h3>
+        <p>Rent available salon chairs or workspace by fixed rate or revenue-sharing. Find the perfect space or monetize your empty stations.</p>
+        <a href="#" class="btn btn-outline btn-sm">List Your Space →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST ===== -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Trust & Safety</span>
+      <h2>Your Safety Is Our Priority</h2>
+      <p class="lead mt-2">A verified, transparent, and legally compliant marketplace.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">🛡️</div>
+        <div>
+          <h4>Identity Verification</h4>
+          <p>Every professional on GlowBook must verify their identity before going live. You always know who you're booking with.</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🏅</div>
+        <div>
+          <h4>Professional Certifications</h4>
+          <p>Providers upload and verify professional certifications and portfolios. Our team manually reviews each application.</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">⭐</div>
+        <div>
+          <h4>Verified Reviews Only</h4>
+          <p>Only clients who completed real bookings can leave reviews. Fake reviews are technically impossible on our platform.</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">⚖️</div>
+        <div>
+          <h4>Legal Compliance</h4>
+          <p>GlowBook operates as a marketplace facilitator. All legal responsibilities for service delivery rest with licensed professionals.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">What People Say</span>
+      <h2>Loved by Clients &amp; Professionals</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"GlowBook completely transformed how I manage my salon. The commission tracking alone saves me hours every week. My clients love the easy booking experience!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div>
+            <div class="author-name">Sarah Johnson</div>
+            <div class="author-role">Salon Owner · New York</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I switched from another booking app and never looked back. The loyalty points feature keeps my clients coming back, and the zero-commission on returning clients is genius!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">M</div>
+          <div>
+            <div class="author-name">Michael Chen</div>
+            <div class="author-role">Barber & Grooming Specialist</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"As a customer, finding and booking at-home services has never been easier. I love that I can only read reviews from people who actually used the service!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">E</div>
+          <div>
+            <div class="author-name">Emily Rodriguez</div>
+            <div class="author-role">Customer · Los Angeles</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APP SECTION ===== -->
+<section class="section app-section">
+  <div class="container" style="position:relative; z-index:1;">
+    <span class="section-label" style="background:rgba(255,255,255,0.15); color:white;">Get the App</span>
+    <h2 style="color:white; margin-top:12px;">Beauty on the Go</h2>
+    <p class="lead" style="color:rgba(255,255,255,0.75); max-width:500px; margin: 12px auto 0;">
+      Book appointments, track loyalty points, manage your business — all from your phone.
+    </p>
+    <div class="app-buttons">
+      <div class="app-btn">
+        <div class="app-btn-icon">🍎</div>
+        <div class="app-btn-text">
+          <small>Download on the</small>
+          <strong>App Store</strong>
+        </div>
+      </div>
+      <div class="app-btn">
+        <div class="app-btn-icon">▶️</div>
+        <div class="app-btn-text">
+          <small>Get it on</small>
+          <strong>Google Play</strong>
+        </div>
+      </div>
+    </div>
+    <div class="app-stats-row">
+      <div class="app-stat">
+        <div class="app-stat-num">4.9 ⭐</div>
+        <div class="app-stat-label">App Store Rating</div>
+      </div>
+      <div class="app-stat">
+        <div class="app-stat-num">2M+</div>
+        <div class="app-stat-label">Downloads</div>
+      </div>
+      <div class="app-stat">
+        <div class="app-stat-num">Free</div>
+        <div class="app-stat-label">Always Free for Clients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand" style="color:white;">
+            <div class="brand-icon">✨</div>
+            GlowBook
+          </a>
+          <p style="color:rgba(255,255,255,0.5);">The complete beauty & wellness marketplace. Connecting clients with top professionals worldwide.</p>
+        </div>
+        <div class="footer-socials">
+          <div class="social-btn">📘</div>
+          <div class="social-btn">📸</div>
+          <div class="social-btn">🐦</div>
+          <div class="social-btn">💼</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">For Clients</div>
+        <div class="footer-links">
+          <a href="#">Find a Salon</a>
+          <a href="#">Browse Services</a>
+          <a href="#">Gift Cards</a>
+          <a href="#">Loyalty Program</a>
+          <a href="#">Download App</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">For Business</div>
+        <div class="footer-links">
+          <a href="pages/for-business.html">Start for Free</a>
+          <a href="#">Scheduling & POS</a>
+          <a href="#">Commission Tools</a>
+          <a href="#">Memberships</a>
+          <a href="#">B2B Marketplace</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Company</div>
+        <div class="footer-links">
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+          <a href="#">Help Center</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GlowBook. All rights reserved.</span>
+      <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+        <a href="#" style="color:rgba(255,255,255,0.4); font-size:13px;">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,0.4); font-size:13px;">Terms of Service</a>
+        <a href="#" style="color:rgba(255,255,255,0.4); font-size:13px;">Cookie Policy</a>
+      </div>
+      <a href="index-fa.html" style="color:#C4B5FD; font-size:13px;">🌐 فارسی</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+(function() {
+  const token = localStorage.getItem('access_token');
+  if (!token) return;
+  fetch('http://localhost/api/v1/auth/me', {
+    headers: { Authorization: 'Bearer ' + token }
+  }).then(r => r.ok ? r.json() : null).then(user => {
+    if (!user) return;
+    const name = user.full_name || user.email;
+    const d = document.getElementById('nav-auth-desktop');
+    const ud = document.getElementById('nav-user-desktop');
+    const un = document.getElementById('nav-user-name');
+    const m = document.getElementById('nav-auth-mobile');
+    const um = document.getElementById('nav-user-mobile');
+    const unm = document.getElementById('nav-user-name-m');
+    if (d) d.style.display = 'none';
+    if (ud) { ud.style.display = 'flex'; }
+    if (un) un.textContent = '👤 ' + name;
+    if (m) m.style.display = 'none';
+    if (um) um.style.display = 'block';
+    if (unm) unm.textContent = name;
+  }).catch(() => {});
+})();
+
+function navLogout() {
+  const token = localStorage.getItem('access_token');
+  fetch('http://localhost/api/v1/auth/logout', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + token }
+  }).catch(() => {}).finally(() => {
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('refresh_token');
+    location.reload();
+  });
+}
+</script>
+</body>
+</html>

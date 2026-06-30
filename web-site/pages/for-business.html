@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowBook for Business – Free Salon Management Software</title>
+  <meta name="description" content="The complete free business management suite for salons, barbers, and beauty professionals. Scheduling, POS, commissions, memberships and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <style>
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; }
+    .pricing-card { background:var(--white); border:2px solid var(--gray-200); border-radius:var(--radius); padding:32px; transition:var(--transition); }
+    .pricing-card.featured { border-color:var(--primary); box-shadow:var(--shadow-lg); transform:scale(1.03); }
+    .pricing-card:hover { border-color:var(--primary); box-shadow:var(--shadow); }
+    .pricing-badge { background:var(--primary); color:white; font-size:12px; font-weight:700; padding:4px 12px; border-radius:100px; display:inline-block; margin-bottom:16px; }
+    .pricing-price { font-size:3rem; font-weight:800; color:var(--primary); line-height:1; margin:12px 0 4px; }
+    .pricing-period { font-size:14px; color:var(--gray-400); margin-bottom:20px; }
+    .pricing-features { display:flex; flex-direction:column; gap:10px; margin:24px 0; }
+    .pricing-feature { display:flex; align-items:center; gap:10px; font-size:14px; }
+    .pricing-feature.off { color:var(--gray-400); }
+    .check-icon { color:var(--success); font-size:16px; flex-shrink:0; }
+    .faq-item { border-bottom:1px solid var(--gray-200); padding:24px 0; }
+    .faq-question { font-size:16px; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; }
+    .faq-answer { font-size:14px; color:var(--gray-600); line-height:1.8; margin-top:12px; display:none; }
+    .faq-item.open .faq-answer { display:block; }
+    .faq-item.open .faq-toggle { transform:rotate(180deg); }
+    .faq-toggle { transition:transform 0.3s; }
+    @media(max-width:768px){ .pricing-grid{grid-template-columns:1fr;} .pricing-card.featured{transform:none;} }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand">
+        <div class="brand-icon">✨</div>
+        GlowBook
+      </a>
+      <div class="navbar-nav">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <div class="nav-divider"></div>
+        <a href="for-business-fa.html" class="lang-switcher">🌐 فارسی</a>
+        <a href="#" class="btn btn-outline btn-sm">Log in</a>
+        <a href="#" class="btn btn-primary btn-sm">Start for Free</a>
+      </div>
+      <div class="navbar-toggle" id="navToggle"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features" class="mobile-nav-link">Features</a>
+    <a href="#pricing" class="mobile-nav-link">Pricing</a>
+    <a href="#faq" class="mobile-nav-link">FAQ</a>
+    <a href="for-business-fa.html" class="mobile-nav-link">🌐 فارسی</a>
+    <div class="mobile-nav-divider"></div>
+    <a href="#" class="btn btn-primary" style="text-align:center">Start for Free</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section style="background:linear-gradient(135deg,#1E1B4B 0%,#4C1D95 50%,#6D28D9 100%); padding:96px 0; color:white;">
+  <div class="container text-center">
+    <span class="section-label" style="background:rgba(255,255,255,0.15); color:#C4B5FD;">For Beauty Professionals</span>
+    <h1 style="color:white; margin-top:12px; max-width:700px; margin-left:auto; margin-right:auto;">
+      The #1 Free Software for<br><span style="background:linear-gradient(90deg,#F9A8D4,#C4B5FD);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Beauty Businesses</span>
+    </h1>
+    <p class="lead" style="color:rgba(255,255,255,0.75); max-width:560px; margin:16px auto 0;">
+      Everything you need to manage your salon, grow your client base, and increase revenue — completely free.
+    </p>
+    <div style="display:flex;justify-content:center;gap:16px;margin-top:40px;flex-wrap:wrap;">
+      <a href="#" class="btn btn-white btn-lg">Get Started Free →</a>
+      <a href="#features" class="btn btn-outline-white btn-lg">See All Features</a>
+    </div>
+    <p style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:16px;">No credit card required · No monthly fees · 2-minute setup</p>
+    <div style="display:flex;justify-content:center;gap:40px;margin-top:48px;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-size:2rem;font-weight:800;">130K+</div>
+        <div style="font-size:13px;opacity:0.6;">Businesses Using GlowBook</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:2rem;font-weight:800;">4.9★</div>
+        <div style="font-size:13px;opacity:0.6;">Average Rating</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:2rem;font-weight:800;">1B+</div>
+        <div style="font-size:13px;opacity:0.6;">Appointments Managed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Complete Feature Suite</span>
+      <h2>Every Tool You Need to Succeed</h2>
+      <p class="lead mt-2">Built specifically for salons, barbers, spas, and independent beauty professionals.</p>
+    </div>
+    <div class="features-grid" style="margin-top:56px;">
+      <div class="feature-card">
+        <div class="feature-card-icon">📅</div>
+        <h3>Smart Scheduling</h3>
+        <p>Manage appointments with a beautiful drag-and-drop calendar. Clients book 24/7 online. Automatic reminders reduce no-shows by up to 60%.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">💳</div>
+        <h3>Point of Sale (POS)</h3>
+        <p>Process payments for services and retail products seamlessly. Accept all major payment methods including cards, digital wallets, and gift cards.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">👥</div>
+        <h3>Staff & Commission Management</h3>
+        <p>Track individual staff performance. Set different commission rates for services vs. retail. Calculate payroll automatically at the end of each period.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔄</div>
+        <h3>Memberships & Subscriptions</h3>
+        <p>Create custom monthly packages (e.g., "Unlimited Blowouts"). Auto-billing generates predictable, recurring revenue and locks in client loyalty.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🎁</div>
+        <h3>Digital Gift Cards</h3>
+        <p>Clients buy and send gift cards via mobile. Instant cash flow for your business. Balances automatically apply at checkout — no manual tracking needed.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🏆</div>
+        <h3>Loyalty Points System</h3>
+        <p>Reward clients for behaviors you choose — like booking on slow days. Points are tracked visually in the consumer app to encourage repeat visits.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">💌</div>
+        <h3>Win-Back Automation</h3>
+        <p>Automatically detect inactive clients and send personalized promotional messages. Set the timeframe, customize the offer — GlowBook does the rest.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📊</div>
+        <h3>Private Business Analytics</h3>
+        <p>Daily revenue reports, service popularity, peak hours, and staff performance — all private. Export data any time for your accountant.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🏠</div>
+        <h3>At-Home Service Tools</h3>
+        <p>Set your service radius with geofencing. Auto-calculate travel fees. Let clients book you for mobile services — manage it all in one place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="section bg-light">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Transparent Pricing</span>
+      <h2>Fair for Every Stage of Growth</h2>
+      <p class="lead mt-2">Start free. Pay only when you grow.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div>Starter</div>
+        <div class="pricing-price">$0</div>
+        <div class="pricing-period">Forever free</div>
+        <p style="font-size:14px;color:var(--gray-600);">Perfect for independent professionals just getting started.</p>
+        <div class="pricing-features">
+          <div class="pricing-feature"><span class="check-icon">✅</span> Online booking page</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Calendar management</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Client management</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Automatic reminders</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Basic analytics</div>
+          <div class="pricing-feature off"><span style="color:var(--gray-300);">✖</span> Commission tracking</div>
+          <div class="pricing-feature off"><span style="color:var(--gray-300);">✖</span> Memberships</div>
+          <div class="pricing-feature off"><span style="color:var(--gray-300);">✖</span> Gift cards</div>
+        </div>
+        <a href="#" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started Free</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <div>Professional</div>
+        <div class="pricing-price">$0</div>
+        <div class="pricing-period">+ small commission on new clients only</div>
+        <p style="font-size:14px;color:var(--gray-600);">The full suite for growing salons and studios.</p>
+        <div class="pricing-features">
+          <div class="pricing-feature"><span class="check-icon">✅</span> Everything in Starter</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Staff & commission tracking</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Memberships & subscriptions</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Digital gift cards</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Loyalty program</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Win-back automation</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> POS & payments</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Advanced analytics export</div>
+        </div>
+        <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;">Start for Free →</a>
+      </div>
+      <div class="pricing-card">
+        <div>Premium Visibility</div>
+        <div class="pricing-price" style="font-size:2rem;">Custom</div>
+        <div class="pricing-period">Marketplace advertising</div>
+        <p style="font-size:14px;color:var(--gray-600);">For established businesses wanting maximum exposure.</p>
+        <div class="pricing-features">
+          <div class="pricing-feature"><span class="check-icon">✅</span> Everything in Professional</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Priority search ranking</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Featured listing badge</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Homepage spotlight</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Social media promotion</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Dedicated account manager</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> Marketing campaign tools</div>
+          <div class="pricing-feature"><span class="check-icon">✅</span> API access</div>
+        </div>
+        <a href="#" class="btn btn-outline" style="width:100%;justify-content:center;">Contact Sales</a>
+      </div>
+    </div>
+    <div style="background:var(--primary-light);border-radius:var(--radius);padding:28px 32px;margin-top:32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+      <span style="font-size:2rem;">💡</span>
+      <div>
+        <h4>Zero Commission on Returning Clients</h4>
+        <p style="font-size:14px;color:var(--gray-600);margin-top:4px;">Once a client books through GlowBook and returns, you pay zero commission. We only charge on the first booking of each new client relationship — so the more clients you retain, the less you pay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Success Stories</span>
+      <h2>Businesses Thriving with GlowBook</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"My revenue went up 35% in the first three months. The membership feature alone paid for everything. I can't imagine running my salon without GlowBook now."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div><div class="author-name">Amanda Torres</div><div class="author-role">Salon Owner · Miami</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Commission tracking used to take me 2 hours every Friday. Now it's instant. My staff loves seeing their earnings in real-time, and it's completely eliminated disputes."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">D</div>
+          <div><div class="author-name">David Park</div><div class="author-role">Barbershop Owner · Chicago</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The win-back feature brought back 23 clients last month who hadn't visited in over 90 days. That's pure revenue I would have lost. Absolutely incredible ROI."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">L</div>
+          <div><div class="author-name">Lisa Kim</div><div class="author-role">Nail Studio Owner · Seattle</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="container" style="max-width:720px;">
+    <div class="text-center">
+      <span class="section-label">FAQ</span>
+      <h2>Common Questions</h2>
+    </div>
+    <div style="margin-top:48px;">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Is GlowBook really free? What's the catch?
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">GlowBook is completely free to use with no monthly subscription. We only charge a small commission on the very first payment from a brand new client relationship initiated through the marketplace. Once that client is yours, all future bookings are commission-free.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How does commission tracking work for my staff?
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">You set custom commission rates for each staff member — and you can set different rates for services vs. retail product sales. The system calculates everything automatically at checkout and provides a full payroll report whenever you need it.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Can clients book at-home services through the app?
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">Yes! You can set your service radius with geofencing. The app automatically calculates travel fees based on distance. Clients see the total price including travel upfront — no surprises for either party.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How does the membership feature work?
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">You create custom packages (e.g., "Monthly Unlimited Blowouts for $99"). Clients subscribe and are billed automatically each month. You get predictable recurring revenue, and clients are incentivized to come back regularly.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Is my financial data private?
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">Absolutely. Your revenue dashboard is completely private — only accessible by you. We avoid intrusive accounting integrations by design. You can export your data anytime for your personal accountant in standard formats.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));padding:80px 0;text-align:center;color:white;">
+  <div class="container">
+    <h2 style="color:white;">Ready to Grow Your Business?</h2>
+    <p class="lead" style="color:rgba(255,255,255,0.75);margin:12px auto 0;max-width:480px;">Join 130,000+ beauty businesses already using GlowBook to save time and earn more.</p>
+    <div style="display:flex;justify-content:center;gap:16px;margin-top:32px;flex-wrap:wrap;">
+      <a href="#" class="btn btn-white btn-lg">Start for Free — No Card Required</a>
+      <a href="../index.html" class="btn btn-outline-white btn-lg">Back to Homepage</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;padding:32px 0;">
+      <span>© 2026 GlowBook. All rights reserved.</span>
+      <a href="../index.html" style="color:#C4B5FD;">← Back to Homepage</a>
+      <a href="for-business-fa.html" style="color:#C4B5FD;">🌐 فارسی</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script>
+function toggleFaq(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>

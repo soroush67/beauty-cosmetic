@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowBook — Login / Register</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #7C3AED;
+      --primary-dark: #6D28D9;
+      --pink: #EC4899;
+      --bg: #F5F3FF;
+      --card: #fff;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --error: #EF4444;
+      --success: #10B981;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+    .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; text-decoration: none; }
+    .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--pink)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .logo-text { font-size: 24px; font-weight: 700; color: var(--text); }
+    .logo-text span { color: var(--primary); }
+    .card { background: var(--card); border-radius: 20px; padding: 40px; width: 100%; max-width: 440px; box-shadow: 0 10px 40px rgba(124,58,237,0.1); }
+    .tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 28px; }
+    .tab { flex: 1; text-align: center; padding: 12px; font-weight: 600; font-size: 15px; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; }
+    .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+    input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 15px; font-family: inherit; color: var(--text); transition: border-color 0.2s; outline: none; }
+    input:focus { border-color: var(--primary); }
+    input.error { border-color: var(--error); }
+    .btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--primary), var(--pink)); color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; margin-top: 8px; font-family: inherit; }
+    .btn:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .alert { padding: 12px 16px; border-radius: 10px; font-size: 14px; margin-bottom: 18px; display: none; }
+    .alert.error { background: #FEF2F2; color: var(--error); border: 1px solid #FECACA; display: block; }
+    .alert.success { background: #ECFDF5; color: var(--success); border: 1px solid #A7F3D0; display: block; }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.4); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 6px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .back { display: block; text-align: center; margin-top: 20px; color: var(--muted); font-size: 14px; text-decoration: none; }
+    .back:hover { color: var(--primary); }
+    .welcome { background: linear-gradient(135deg, var(--primary), var(--pink)); border-radius: 14px; padding: 20px 24px; color: white; margin-bottom: 24px; display: none; }
+    .welcome h3 { font-size: 18px; margin-bottom: 4px; }
+    .welcome p { font-size: 14px; opacity: 0.85; }
+    .welcome .logout-btn { margin-top: 14px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 8px 18px; border-radius: 8px; cursor: pointer; font-size: 14px; font-family: inherit; }
+  </style>
+</head>
+<body>
+
+<a href="/" class="logo">
+  <div class="logo-icon">✨</div>
+  <div class="logo-text">Glow<span>Book</span></div>
+</a>
+
+<div class="card">
+
+  <!-- Logged-in state -->
+  <div class="welcome" id="welcomeBox">
+    <h3 id="welcomeName">Welcome back!</h3>
+    <p id="welcomeEmail"></p>
+    <button class="logout-btn" onclick="logout()">Log out</button>
+  </div>
+
+  <!-- Alert -->
+  <div class="alert" id="alertBox"></div>
+
+  <!-- Tabs -->
+  <div class="tabs" id="tabs">
+    <div class="tab active" onclick="switchTab('login')">Log In</div>
+    <div class="tab" onclick="switchTab('register')">Sign Up</div>
+  </div>
+
+  <!-- Login -->
+  <div class="pane active" id="pane-login">
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Email address</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required />
+      </div>
+      <button class="btn" type="submit" id="loginBtn">Log In</button>
+    </form>
+  </div>
+
+  <!-- Register -->
+  <div class="pane" id="pane-register">
+    <form id="registerForm" onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label>Full name</label>
+        <input type="text" id="regName" placeholder="Sara Ahmadi" required />
+      </div>
+      <div class="form-group">
+        <label>Email address</label>
+        <input type="email" id="regEmail" placeholder="you@example.com" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPassword" placeholder="Min 8 chars, uppercase + number" required />
+      </div>
+      <button class="btn" type="submit" id="registerBtn">Create Account</button>
+    </form>
+  </div>
+
+</div>
+
+<a href="/" class="back">← Back to homepage</a>
+
+<script>
+  const API = 'http://localhost/api/v1';
+
+  // ── helpers ──────────────────────────────────────────────────────────────────
+  function showAlert(msg, type = 'error') {
+    const el = document.getElementById('alertBox');
+    el.textContent = msg;
+    el.className = 'alert ' + type;
+  }
+  function hideAlert() {
+    document.getElementById('alertBox').className = 'alert';
+  }
+  function setLoading(btnId, loading) {
+    const btn = document.getElementById(btnId);
+    if (loading) {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Please wait…';
+    } else {
+      btn.disabled = false;
+      btn.innerHTML = btn.id === 'loginBtn' ? 'Log In' : 'Create Account';
+    }
+  }
+  function saveTokens(data) {
+    localStorage.setItem('access_token', data.access_token);
+    localStorage.setItem('refresh_token', data.refresh_token);
+  }
+  function getToken() { return localStorage.getItem('access_token'); }
+
+  // ── tab switch ───────────────────────────────────────────────────────────────
+  function switchTab(tab) {
+    hideAlert();
+    document.querySelectorAll('.tab').forEach((t, i) => {
+      t.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'register'));
+    });
+    document.getElementById('pane-login').classList.toggle('active', tab === 'login');
+    document.getElementById('pane-register').classList.toggle('active', tab === 'register');
+  }
+
+  // ── login ─────────────────────────────────────────────────────────────────
+  async function handleLogin(e) {
+    e.preventDefault();
+    hideAlert();
+    setLoading('loginBtn', true);
+    try {
+      const res = await fetch(`${API}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: document.getElementById('loginEmail').value,
+          password: document.getElementById('loginPassword').value,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Login failed');
+      saveTokens(data);
+      window.location.href = '/';
+    } catch (err) {
+      showAlert(err.message);
+    } finally {
+      setLoading('loginBtn', false);
+    }
+  }
+
+  // ── register ──────────────────────────────────────────────────────────────
+  async function handleRegister(e) {
+    e.preventDefault();
+    hideAlert();
+    setLoading('registerBtn', true);
+    try {
+      const res = await fetch(`${API}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: document.getElementById('regName').value,
+          email: document.getElementById('regEmail').value,
+          password: document.getElementById('regPassword').value,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Registration failed');
+      showAlert('Account created! Logging you in…', 'success');
+      // Auto-login after register
+      document.getElementById('loginEmail').value = document.getElementById('regEmail').value;
+      document.getElementById('loginPassword').value = document.getElementById('regPassword').value;
+      setTimeout(() => { switchTab('login'); document.getElementById('loginForm').requestSubmit(); }, 1200);
+    } catch (err) {
+      showAlert(err.message);
+    } finally {
+      setLoading('registerBtn', false);
+    }
+  }
+
+  // ── show logged-in state ──────────────────────────────────────────────────
+  async function showLoggedIn() {
+    try {
+      const res = await fetch(`${API}/auth/me`, {
+        headers: { Authorization: 'Bearer ' + getToken() },
+      });
+      if (!res.ok) return;
+      const user = await res.json();
+      document.getElementById('welcomeName').textContent = 'Welcome, ' + user.full_name + '!';
+      document.getElementById('welcomeEmail').textContent = user.email + ' · ' + user.role;
+      document.getElementById('welcomeBox').style.display = 'block';
+      document.getElementById('tabs').style.display = 'none';
+      document.getElementById('pane-login').classList.remove('active');
+      document.getElementById('pane-register').classList.remove('active');
+      hideAlert();
+    } catch (_) {}
+  }
+
+  // ── logout ────────────────────────────────────────────────────────────────
+  async function logout() {
+    try {
+      await fetch(`${API}/auth/logout`, {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + getToken() },
+      });
+    } catch (_) {}
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('refresh_token');
+    location.reload();
+  }
+
+  // ── on load: open register tab if #register in URL ───────────────────────
+  if (window.location.hash === '#register') switchTab('register');
+
+  // ── on load: check if already logged in ──────────────────────────────────
+  if (getToken()) showLoggedIn();
+</script>
+</body>
+</html>
